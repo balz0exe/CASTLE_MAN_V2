@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://cuu858do7vrrk"]
+
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_5jdq6"]
+[ext_resource type="Script" uid="uid://b3edl4josg87y" path="res://items/weapons/attack scripts/run_and_pierce.gd" id="1_yxbwq"]
+[ext_resource type="Texture2D" uid="uid://dxp0f655egsnr" path="res://sprites/spear.png" id="2_5jdq6"]
+
+[resource]
+script = ExtResource("1_5jdq6")
+name = "spear"
+sprite = ExtResource("2_5jdq6")
+sprite_offset = Vector2(5, 0)
+reach = 10
+combo = Array[int]([2, 2, 2])
+damage = 5.0
+knockback = 4.0
+running_attack = ExtResource("1_yxbwq")
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"

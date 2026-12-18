@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://jxujlppyj8ri"]
+
+[ext_resource type="Script" uid="uid://bdk25bpmct7u5" path="res://menus/inventory/inv_slot.gd" id="1_x8k1a"]
+
+[node name="InvSlot" type="Panel" unique_id=582802557]
+custom_minimum_size = Vector2(150, 50)
+script = ExtResource("1_x8k1a")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1626462282]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 50.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=473578821]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="CenterContainer/Panel" unique_id=217343819]
+visible = false
+layout_mode = 0
+offset_left = -71.0
+offset_top = -20.0
+offset_right = 71.0
+offset_bottom = 20.0
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=866265257]

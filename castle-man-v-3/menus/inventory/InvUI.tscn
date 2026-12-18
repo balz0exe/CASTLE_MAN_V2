@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d27hjr5hytolh"]
+
+[ext_resource type="Script" uid="uid://tvtuswbq4xb3" path="res://menus/inventory/inv_ui.gd" id="1_tijif"]
+
+[node name="InvUi" type="Control" unique_id=2089364787]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tijif")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1151080624]
+custom_minimum_size = Vector2(1000, 500)
+layout_mode = 0
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+color = Color(0, 0, 0, 0.32941177)
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=563315449]
+custom_minimum_size = Vector2(944, 432)
+layout_mode = 0
+offset_left = -472.0
+offset_top = -216.0
+offset_right = 472.0
+offset_bottom = 216.0

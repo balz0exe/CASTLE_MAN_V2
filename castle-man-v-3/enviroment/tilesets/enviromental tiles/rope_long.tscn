@@ -1,0 +1,485 @@
+[gd_scene format=3 uid="uid://bblt1q2mur3gq"]
+
+[ext_resource type="Script" uid="uid://ba0cyrpkucs7c" path="res://enviroment/tilesets/enviromental tiles/rope.gd" id="1_jl3ix"]
+[ext_resource type="Texture2D" uid="uid://dg8f5cap0ftyv" path="res://sprites/icon.svg" id="2_lyfyt"]
+[ext_resource type="Script" uid="uid://c3vu38mq5h826" path="res://characters/soft_collision_bubble.gd" id="3_20uya"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_km1ak"]
+size = Vector2(2, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jry5w"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_auoud"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qe201"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_id5n5"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x76su"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rov0i"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anbju"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3lkax"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7k28"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mimue"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7k2cn"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jhotn"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5l404"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ftxc4"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7u21"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dnrty"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0f7v"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cgxbi"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahx4c"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xh21k"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f52tj"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t51ib"]
+radius = 2.0
+height = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_107g4"]
+size = Vector2(2, 6)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_km1ak"]
+radius = 2.0
+height = 6.0
+
+[node name="Rope" type="StaticBody2D" unique_id=964472137]
+top_level = true
+collision_layer = 0
+script = ExtResource("1_jl3ix")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=263427701]
+position = Vector2(0, 1.7763568e-15)
+scale = Vector2(0.99999994, 0.99999994)
+width = 3.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1218568901]
+shape = SubResource("RectangleShape2D_km1ak")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1152109983]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.4901161e-07, 2.9802322e-08)
+scale = Vector2(0.046874996, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=1771294667]
+position = Vector2(0, 16)
+node_a = NodePath("..")
+node_b = NodePath("../RopeSegment")
+
+[node name="RopeSegment" type="RigidBody2D" parent="." unique_id=1872494075]
+position = Vector2(0, 24)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment" unique_id=1538160539]
+shape = SubResource("RectangleShape2D_jry5w")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment" unique_id=445738152]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment" unique_id=908997027]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment/SoftCollision" unique_id=397615769]
+shape = SubResource("CapsuleShape2D_auoud")
+
+[node name="PinJoint2D2" type="PinJoint2D" parent="." unique_id=1482704099]
+position = Vector2(0, 27)
+node_a = NodePath("../RopeSegment")
+node_b = NodePath("../RopeSegment2")
+
+[node name="RopeSegment2" type="RigidBody2D" parent="." unique_id=1668352475]
+position = Vector2(0, 35)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment2" unique_id=866804887]
+shape = SubResource("RectangleShape2D_qe201")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment2" unique_id=1896963267]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment2" unique_id=280383503]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment2/SoftCollision" unique_id=2121765547]
+shape = SubResource("CapsuleShape2D_id5n5")
+
+[node name="PinJoint2D3" type="PinJoint2D" parent="." unique_id=1706816432]
+position = Vector2(0, 38)
+node_a = NodePath("../RopeSegment2")
+node_b = NodePath("../RopeSegment3")
+
+[node name="RopeSegment3" type="RigidBody2D" parent="." unique_id=457476405]
+position = Vector2(0, 46)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment3" unique_id=1481680488]
+shape = SubResource("RectangleShape2D_x76su")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment3" unique_id=2075118040]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment3" unique_id=370377684]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment3/SoftCollision" unique_id=818252890]
+shape = SubResource("CapsuleShape2D_rov0i")
+
+[node name="PinJoint2D4" type="PinJoint2D" parent="." unique_id=1079367788]
+position = Vector2(0, 49)
+node_a = NodePath("../RopeSegment3")
+node_b = NodePath("../RopeSegment4")
+
+[node name="RopeSegment4" type="RigidBody2D" parent="." unique_id=1172882479]
+position = Vector2(0, 52)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment4" unique_id=878728221]
+shape = SubResource("RectangleShape2D_anbju")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment4" unique_id=1951522687]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment4" unique_id=1438833509]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment4/SoftCollision" unique_id=1925653294]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_3lkax")
+
+[node name="PinJoint2D5" type="PinJoint2D" parent="." unique_id=1724398161]
+position = Vector2(0, 60)
+node_a = NodePath("../RopeSegment4")
+node_b = NodePath("../RopeSegment5")
+
+[node name="RopeSegment5" type="RigidBody2D" parent="." unique_id=1690360870]
+position = Vector2(0, 68)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment5" unique_id=302911027]
+shape = SubResource("RectangleShape2D_w7k28")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment5" unique_id=2113553641]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment5" unique_id=2095395255]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment5/SoftCollision" unique_id=1258714198]
+shape = SubResource("CapsuleShape2D_mimue")
+
+[node name="PinJoint2D6" type="PinJoint2D" parent="." unique_id=202273710]
+position = Vector2(0, 71)
+node_a = NodePath("../RopeSegment5")
+node_b = NodePath("../RopeSegment6")
+
+[node name="RopeSegment6" type="RigidBody2D" parent="." unique_id=1957432996]
+position = Vector2(0, 79)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment6" unique_id=396232627]
+shape = SubResource("RectangleShape2D_7k2cn")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment6" unique_id=113035800]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment6" unique_id=1461178529]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment6/SoftCollision" unique_id=16484389]
+shape = SubResource("CapsuleShape2D_jhotn")
+
+[node name="PinJoint2D7" type="PinJoint2D" parent="." unique_id=523188287]
+position = Vector2(0, 82)
+node_a = NodePath("../RopeSegment6")
+node_b = NodePath("../RopeSegment7")
+
+[node name="RopeSegment7" type="RigidBody2D" parent="." unique_id=709959957]
+position = Vector2(0, 90)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment7" unique_id=512059230]
+shape = SubResource("RectangleShape2D_5l404")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment7" unique_id=2099878070]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment7" unique_id=701606722]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment7/SoftCollision" unique_id=556966763]
+shape = SubResource("CapsuleShape2D_ftxc4")
+
+[node name="PinJoint2D8" type="PinJoint2D" parent="." unique_id=1290556530]
+position = Vector2(0, 93)
+node_a = NodePath("../RopeSegment7")
+node_b = NodePath("../RopeSegment8")
+
+[node name="RopeSegment8" type="RigidBody2D" parent="." unique_id=1659483489]
+position = Vector2(0, 101)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment8" unique_id=162151179]
+shape = SubResource("RectangleShape2D_t7u21")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment8" unique_id=726074500]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment8" unique_id=519911006]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment8/SoftCollision" unique_id=220742722]
+shape = SubResource("CapsuleShape2D_dnrty")
+
+[node name="PinJoint2D9" type="PinJoint2D" parent="." unique_id=751109446]
+position = Vector2(0, 104)
+node_a = NodePath("../RopeSegment8")
+node_b = NodePath("../RopeSegment9")
+
+[node name="RopeSegment9" type="RigidBody2D" parent="." unique_id=1728108089]
+position = Vector2(0, 112)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment9" unique_id=8642076]
+shape = SubResource("RectangleShape2D_u0f7v")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment9" unique_id=1779908517]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment9" unique_id=754439029]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment9/SoftCollision" unique_id=984635952]
+shape = SubResource("CapsuleShape2D_cgxbi")
+
+[node name="PinJoint2D10" type="PinJoint2D" parent="." unique_id=794800851]
+position = Vector2(0, 115)
+node_a = NodePath("../RopeSegment9")
+node_b = NodePath("../RopeSegment10")
+
+[node name="RopeSegment10" type="RigidBody2D" parent="." unique_id=482790635]
+position = Vector2(0, 123)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment10" unique_id=920596365]
+shape = SubResource("RectangleShape2D_ahx4c")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment10" unique_id=586357908]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment10" unique_id=1313661928]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment10/SoftCollision" unique_id=538297401]
+shape = SubResource("CapsuleShape2D_xh21k")
+
+[node name="PinJoint2D11" type="PinJoint2D" parent="." unique_id=63631322]
+position = Vector2(0, 126)
+node_a = NodePath("../RopeSegment10")
+node_b = NodePath("../RopeSegment11")
+
+[node name="RopeSegment11" type="RigidBody2D" parent="." unique_id=1689377833]
+position = Vector2(0, 134)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment11" unique_id=639200554]
+shape = SubResource("RectangleShape2D_f52tj")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment11" unique_id=277878040]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment11" unique_id=1859887834]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment11/SoftCollision" unique_id=1085282613]
+shape = SubResource("CapsuleShape2D_t51ib")
+
+[node name="PinJoint2D12" type="PinJoint2D" parent="." unique_id=669069702]
+position = Vector2(0, 137)
+node_a = NodePath("../RopeSegment11")
+node_b = NodePath("../RopeSegment12")
+
+[node name="RopeSegment12" type="RigidBody2D" parent="." unique_id=302921187]
+position = Vector2(0, 145)
+collision_layer = 32
+collision_mask = 0
+linear_damp_mode = 1
+linear_damp = 4.0
+angular_damp_mode = 1
+angular_damp = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment12" unique_id=1838488289]
+shape = SubResource("RectangleShape2D_107g4")
+
+[node name="Sprite2D" type="Sprite2D" parent="RopeSegment12" unique_id=1634141825]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(1.1920929e-07, 2.9802322e-08)
+scale = Vector2(0.023437498, 0.046874996)
+texture = ExtResource("2_lyfyt")
+
+[node name="SoftCollision" type="Area2D" parent="RopeSegment12" unique_id=331405613]
+script = ExtResource("3_20uya")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeSegment12/SoftCollision" unique_id=296005506]
+shape = SubResource("CapsuleShape2D_km1ak")

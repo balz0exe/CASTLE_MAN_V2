@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://chpovn7x1v1i6"]
+
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_lanlh"]
+[ext_resource type="Texture2D" uid="uid://cyt4u7nnym5ay" path="res://sprites/sword.png" id="2_88kyp"]
+
+[resource]
+script = ExtResource("1_lanlh")
+name = "sword"
+sprite = ExtResource("2_88kyp")
+sprite_offset = Vector2(5, 0)
+combo = Array[int]([1, 2])
+damage = 4.0
+knockback = 2.0
+speed = 0.5
+modulate = Color(1, 0.54509807, 0, 1)
+scale = Vector2(0.8, 0.8)
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"

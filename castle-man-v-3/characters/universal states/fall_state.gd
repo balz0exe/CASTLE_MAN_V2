@@ -1,0 +1,32 @@
+#fall_state.gd
+extends State
+
+func can_enter(_prev_state: String) -> bool:
+	if !actor.has_gravity:
+		return false
+	#if actor.velocity.y > 10:
+		#return true
+	else:
+		return true
+
+func enter(_prev_state: String) -> void:
+	actor.anim.play("fall")
+
+func update(_delta: float) -> void:
+	if actor.is_in_group("player"): actor.velocity.x = move_toward(actor.velocity.x, c.move_dir * actor.speed, actor.acceleration)	
+	if actor.is_on_floor():
+		actor.change_state("IdleState")
+	if c.jump_pressed:
+		actor.change_state("JumpState")
+	if c.attack_pressed:
+		actor.change_state("AttackState")
+
+func exit() -> void:
+	if not version <= 1 and actor.is_in_group("player"):
+		Global.play_sfx(load("uid://dxodflxngvnrs"), Global.sfx_volume, actor)
+
+func can_exit(_next_state: String) -> bool:
+	if actor.is_on_floor() or (actor.is_in_group("player") and actor.coyote_timer > 0):
+		return true
+	else:
+		return false

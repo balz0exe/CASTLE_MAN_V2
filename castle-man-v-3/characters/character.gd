@@ -1,0 +1,206 @@
+# character.gd
+class_name Character
+extends CharacterBody2D
+
+signal state_changed
+
+@export var monitor: bool = false
+
+@export var health: float = 100
+@export var speed: float = 100
+@export var acceleration: float = 10
+@export var jump_strength: float = 100
+@export var roll_strength: float = 50
+@export var damage_mod: float = 1.0
+@export var weapon: Weapon
+
+@export var c: Controller
+@export var initial_state: StringName = &"IdleState"
+
+@onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var sprite: AnimatedSprite2D = $Pivot/AnimatedSprite2D
+@onready var pivot: Node2D = $Pivot
+@onready var weapon_hand: Node2D = $Pivot/WeaponHand
+@onready var hit_box: HitBox = $Pivot/HitBox
+@onready var hurt_box: HurtBox = $HurtBox
+@onready var soft_coll: SoftCollision = $SoftCollision
+
+var states: Dictionary = {}
+var current_state: State
+var current_state_name: String
+var state_version := 0
+
+signal hit(from)
+signal take_damage(damage, knockback, from)
+
+func _ready() -> void:
+	weapon_hand.get_child(0).visible = false
+	
+	# Resources set in the editor are shared between instances of a scene,
+	# and controllers hold per-actor data (cooldowns, targets), so copy it.
+	if c:
+		c = c.duplicate()
+	else:
+		c = ActorController.new()
+	c.init(self)
+
+	# Every State child becomes part of this character's state machine
+	for child in get_children():
+		if child is State:
+			child.actor = self
+			child.c = c
+			states[child.name] = child
+
+	if not states.has(initial_state):
+		initial_state = "IdleState"
+
+	current_state = states[initial_state]
+	current_state.enter("null")
+	current_state_name = current_state.name
+	
+	if weapon != null:
+		equip_weapon(weapon)
+		#if is_in_group("player"):
+			#Global.add_item_to_inv(weapon, Global.weapon_inv)
+	
+	hit_box.from = self
+	
+	connect("take_damage", on_take_damage)
+	connect("hit", on_hit)
+	
+	print(name, " initial_state=", initial_state, " current=", current_state_name)
+
+var direction: int = 0
+var dead: bool = false
+var has_gravity: bool = true
+var fall_factor: float = 0.0
+
+func _physics_process(delta: float) -> void:
+	
+	if !is_on_floor() and has_gravity:                # gravity
+		velocity.y += Global.GRAVITY + fall_factor
+		fall_factor += 1
+	elif !has_gravity:
+		Global.animate_floating(sprite)
+	if has_gravity and is_on_floor():
+		fall_factor = 0.0
+		
+	c.update(delta)          # decide first...
+	current_state.update(delta)  # ...then act
+	
+	move_and_slide()
+	
+	if c.move_dir > 0:           # face the right direction
+		pivot.scale.x = 1
+	elif c.move_dir < 0:
+		pivot.scale.x = -1
+	direction = int(pivot.scale.x)
+
+func _process(_delta: float) -> void:
+	pass
+
+func change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
+	call_deferred("_change_state", new_state_name, data)
+
+func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
+	if states.keys().has("DieState"):
+		if current_state == states["DieState"]:
+			print(str(name)," cannot change state from DieState")
+			return
+	
+	var new_state
+	if new_state_name is String or new_state_name is StringName:
+		new_state = states.get(new_state_name)
+	if new_state_name is Script:
+		new_state = Node.new()
+		new_state.set_script(new_state_name)
+		new_state.actor = self
+	if new_state == null or new_state == current_state:
+		if new_state == null:
+			push_error("Change state failed @ ",name)
+		return
+	
+	var _new_state_name
+	if !new_state.name == null:
+		_new_state_name = new_state.name
+	else:
+		_new_state_name = "UniqueState"
+		new_state.name = _new_state_name
+	
+	new_state.data = data              # set before can_enter so it can inspect it
+	if not new_state.can_enter(current_state_name) or not current_state.can_exit(_new_state_name):
+		new_state.data = {}            # rejected, don't leave stale data behind
+		return
+
+	if monitor: print(name+" changed state to "+ _new_state_name, " version: ", state_version+1)
+
+	var prev_state := current_state_name
+	
+	current_state.exit()
+	
+	if current_state_name == "UniqueState":
+		current_state.queue_free()
+	
+	current_state = new_state
+	current_state_name = _new_state_name
+	state_version += 1
+	current_state.version = state_version
+	current_state.enter(prev_state)
+	state_changed.emit()
+
+@onready var original_hitbox_pos = hit_box.position
+
+func equip_weapon(_weapon: Weapon):
+	
+	var new_weapon = _weapon
+	
+	var w
+	if is_in_group("player"):
+		hit_box.damage = new_weapon.damage
+		hit_box.knockback = new_weapon.knockback
+	w = Sprite2D.new()
+	w.texture = new_weapon.sprite
+	w.position = new_weapon.sprite_offset
+	w.scale = new_weapon.scale
+	w.modulate = new_weapon.modulate
+	hit_box.position.x = original_hitbox_pos.x + new_weapon.reach
+	weapon_hand.add_child(w)
+	
+	weapon = new_weapon
+	
+func unequip_weapon():
+	if weapon == null:
+		return
+
+	weapon = null
+	weapon_hand.get_child(1).queue_free()
+	
+func on_hit(from):
+	var dir_x = sign(global_position.x - from.global_position.x)
+	var kb : float
+	if is_in_group("player") and is_on_floor():
+		kb = dir_x * 100
+	else:
+		kb += dir_x * 10
+	velocity.x=kb
+	
+func die():
+	if !dead:
+		if states.has("DieState"):
+			change_state("DieState")
+		else:
+			queue_free()
+	
+func flip():
+	pivot.scale.x *= -1
+	
+func on_take_damage(damage, knockback, from):
+	print(from.name+" hit "+name+" for "+str(damage)+" damage with "+str(knockback)+" knockback!")
+
+func face_towards(target: Node2D) -> void:
+	if target.global_position.x > global_position.x:
+		pivot.scale.x = 1
+	elif target.global_position.x < global_position.x:
+		pivot.scale.x = -1
+
+	direction = int(pivot.scale.x)

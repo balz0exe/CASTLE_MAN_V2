@@ -1,0 +1,528 @@
+[gd_scene format=3 uid="uid://ed43spck58c4"]
+
+[ext_resource type="Script" uid="uid://3vjt4yvwl72t" path="res://characters/basic enemy/basic_enemy.gd" id="1_ekarn"]
+[ext_resource type="Script" uid="uid://c3vu38mq5h826" path="res://characters/soft_collision_bubble.gd" id="3_b4mas"]
+[ext_resource type="Script" uid="uid://bc1wpdip0e30s" path="res://characters/hurt_box.gd" id="4_fvpun"]
+[ext_resource type="Texture2D" uid="uid://b7343s71rk1yr" path="res://sprites/bat.png" id="5_ekarn"]
+[ext_resource type="Texture2D" uid="uid://cyt4u7nnym5ay" path="res://sprites/sword.png" id="6_l3c0i"]
+[ext_resource type="Script" uid="uid://wk2i8vydd6gw" path="res://characters/hit_box.gd" id="7_mbxf5"]
+[ext_resource type="Script" uid="uid://c3a1ih112v4hn" path="res://characters/universal states/idle_state.gd" id="8_q3n44"]
+[ext_resource type="Script" uid="uid://74p213wo33s4" path="res://characters/universal states/walk_state.gd" id="9_cnbu3"]
+[ext_resource type="Script" uid="uid://40150sp14lpf" path="res://characters/universal states/hurt_state.gd" id="11_m44ce"]
+[ext_resource type="Script" uid="uid://b7cw01qahfoe1" path="res://characters/basic enemy/flying_enemy_attack.gd" id="11_uqt6s"]
+[ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="12_5t4fb"]
+[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/basic enemy/enemy_die_state.gd" id="13_ys628"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_km1ak"]
+size = Vector2(10, 5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_km1ak"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ojo5d"]
+size = Vector2(11.5, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kxiyt"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4mas"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvpun"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rud3h"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3c0i"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbxf5"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3n44"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnbu3"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq4k1"]
+atlas = ExtResource("5_ekarn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_km1ak"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kxiyt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4mas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvpun")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rud3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3c0i")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbxf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3n44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnbu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq4k1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6rrl0"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_onrkg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(17, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.17627825]
+}
+
+[sub_resource type="Animation" id="Animation_uqt6s"]
+resource_name = "attack"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_ojo5d"]
+resource_name = "hurt"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_i3pqv"]
+resource_name = "idle"
+length = 0.25
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(8, 3), Vector2(8, 4)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.08901179]
+}
+
+[sub_resource type="Animation" id="Animation_n7ghd"]
+resource_name = "jump"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666669),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(9, 4), Vector2(13, 0), Vector2(12, 0), Vector2(12, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.9285151620609832, -1.3229595]
+}
+
+[sub_resource type="Animation" id="Animation_hqtel"]
+resource_name = "walk"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"walk"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(11, 3), Vector2(10, 3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.034906585, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/WeaponHand:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
+_data = {
+&"RESET": SubResource("Animation_onrkg"),
+&"attack": SubResource("Animation_uqt6s"),
+&"hurt": SubResource("Animation_ojo5d"),
+&"idle": SubResource("Animation_i3pqv"),
+&"jump": SubResource("Animation_n7ghd"),
+&"walk": SubResource("Animation_hqtel")
+}
+
+[node name="Bat" type="CharacterBody2D" unique_id=991763789 groups=["enemies"]]
+collision_layer = 8
+script = ExtResource("1_ekarn")
+flyer = true
+patrol = false
+attack_cooldown = 2.0
+health = 10.0
+speed = 80.0
+damage_mod = 0.5
+metadata/_custom_type_script = "uid://3vjt4yvwl72t"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135907347]
+position = Vector2(-1, -1.5)
+shape = SubResource("RectangleShape2D_km1ak")
+
+[node name="SoftCollision" type="Area2D" parent="." unique_id=726618627]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("3_b4mas")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoftCollision" unique_id=1542881250]
+shape = SubResource("CircleShape2D_km1ak")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1118980256]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("4_fvpun")
+hurt_sfx = "uid://bfknvekrmdeq6"
+metadata/_custom_type_script = "uid://bc1wpdip0e30s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=761068897]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_ojo5d")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Pivot" type="Node2D" parent="." unique_id=216351540]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=2085412669]
+scale = Vector2(1, 0.5)
+sprite_frames = SubResource("SpriteFrames_km1ak")
+animation = &"idle"
+frame = 1
+metadata/_edit_lock_ = true
+
+[node name="WeaponHand" type="Node2D" parent="Pivot" unique_id=1522054194]
+visible = false
+position = Vector2(17, 0)
+rotation = -0.17627825
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivot/WeaponHand" unique_id=2017669213]
+visible = false
+position = Vector2(4.242227, -0.059236526)
+texture = ExtResource("6_l3c0i")
+
+[node name="HitBox" type="Area2D" parent="Pivot" unique_id=2003163866]
+position = Vector2(8, 0)
+script = ExtResource("7_mbxf5")
+metadata/_custom_type_script = "uid://wk2i8vydd6gw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HitBox" unique_id=1913530992]
+rotation = 1.5707964
+shape = SubResource("CircleShape2D_6rrl0")
+disabled = true
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="WallCast" type="RayCast2D" parent="Pivot" unique_id=979504095]
+target_position = Vector2(15, 0)
+
+[node name="LedgeCast" type="RayCast2D" parent="Pivot" unique_id=1352594594]
+position = Vector2(10, 0)
+target_position = Vector2(20, 15)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1873236224]
+callback_mode_method = 1
+libraries/ = SubResource("AnimationLibrary_sweqy")
+speed_scale = 0.5
+
+[node name="IdleState" type="Node" parent="." unique_id=764833250]
+script = ExtResource("8_q3n44")
+
+[node name="WalkState" type="Node" parent="." unique_id=1081008585]
+script = ExtResource("9_cnbu3")
+
+[node name="HurtState" type="Node" parent="." unique_id=2098455584]
+script = ExtResource("11_m44ce")
+hurt_sfx = "uid://bfknvekrmdeq6"
+
+[node name="FallState" type="Node" parent="." unique_id=928962496]
+script = ExtResource("12_5t4fb")
+
+[node name="AttackState" type="Node" parent="." unique_id=1805124772]
+script = ExtResource("11_uqt6s")
+
+[node name="DieState" type="Node" parent="." unique_id=1502726341]
+script = ExtResource("13_ys628")
+metadata/_custom_type_script = "uid://clctangfgrdag"

@@ -1,0 +1,54 @@
+# player_controller.gd
+class_name PlayerController
+extends Controller
+
+var override := false
+
+func init(actor_ref: Character) -> void:
+	super(actor_ref)
+
+func update(delta: float) -> void:
+	if actor.current_state_name == "DieState" or override:
+		move_dir = 0
+		up_held = false
+		down_held = false
+		attack_held = false
+		sprint_held = false
+		return
+	super.update(delta) # Counts down the timers in Controller
+	
+	move_dir = Input.get_axis("ui_left", "ui_right")
+	jump_released = Input.is_action_just_released("jump")
+	
+	if Input.is_action_just_pressed("jump"):
+		_jump_buffer = buffer_window
+		
+	if Input.is_action_just_pressed("roll"):
+		_roll_buffer = buffer_window
+		
+	if Input.is_action_just_pressed("attack"):
+		_attack_buffer = buffer_window
+		
+	if Input.is_action_pressed("sprint"):
+		sprint_held = true
+	else:
+		sprint_held = false
+		
+	if Input.is_action_pressed("ui_down"):
+		down_held = true
+	else:
+		down_held = false
+	
+	if Input.is_action_pressed("ui_up"):
+		up_held = true
+	else:
+		up_held = false
+
+	if Input.is_action_pressed("attack"):
+		attack_held = true
+	else:
+		attack_held = false
+
+	if combo_timer > 0:
+		combo_timer -= delta
+		if combo_timer <= 0: combo_count = 0

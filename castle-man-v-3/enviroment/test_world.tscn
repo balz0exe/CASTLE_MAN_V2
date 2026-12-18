@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b3lbe1sqpah6h"]
+
+[ext_resource type="PackedScene" uid="uid://s82s3vunnbxm" path="res://characters/player/player.tscn" id="1_dxppu"]
+[ext_resource type="Script" uid="uid://cek2xm7ccw63" path="res://characters/controllers/player_contoller.gd" id="3_lf0gk"]
+[ext_resource type="Resource" uid="uid://cuu858do7vrrk" path="res://items/weapons/spear.tres" id="3_lj1sb"]
+
+[sub_resource type="Resource" id="Resource_dsnr4"]
+script = ExtResource("3_lf0gk")
+metadata/_custom_type_script = "uid://cek2xm7ccw63"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_km1ak"]
+
+[node name="TestWorld" type="Node2D" unique_id=994878868]
+
+[node name="Player" parent="." unique_id=1793719213 instance=ExtResource("1_dxppu")]
+position = Vector2(1, -20)
+health = inf
+weapon = ExtResource("3_lj1sb")
+c = SubResource("Resource_dsnr4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=915601430]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1458547322]
+shape = SubResource("WorldBoundaryShape2D_km1ak")

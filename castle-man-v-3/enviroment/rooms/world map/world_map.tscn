@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dkbjfttieiltc"]
+
+[ext_resource type="Script" uid="uid://ba8fo6l2sq13h" path="res://enviroment/rooms/world map/room_map.gd" id="1_s46c2"]
+[ext_resource type="PackedScene" uid="uid://ba6hkapsgdgmr" path="res://enviroment/rooms/test_rooms/test_room_1.tscn" id="2_n5g8h"]
+[ext_resource type="PackedScene" uid="uid://bmk8mfctetjdr" path="res://enviroment/rooms/test_rooms/test_room_2.tscn" id="3_ke62j"]
+[ext_resource type="PackedScene" uid="uid://bvn2hnkmwnmou" path="res://enviroment/rooms/test_rooms/test_room_3.tscn" id="4_42ebo"]
+[ext_resource type="PackedScene" uid="uid://bx6iecd2fgums" path="res://enviroment/rooms/test_rooms/test_room_4.tscn" id="5_uv5gq"]
+[ext_resource type="PackedScene" uid="uid://c3nf3bbrkc1cd" path="res://enviroment/rooms/test_rooms/test_room_5.tscn" id="6_5inrv"]
+[ext_resource type="Script" uid="uid://xs3bc0fkw3b7" path="res://enviroment/rooms/world map/transition_map.gd" id="7_fck11"]
+
+[node name="WorldMap" type="Node2D" unique_id=1606462116]
+
+[node name="TestRooms" type="Node2D" parent="." unique_id=1959493723]
+
+[node name="TestRoom1" type="Node2D" parent="TestRooms" unique_id=1803999494]
+position = Vector2(-1, 3)
+script = ExtResource("1_s46c2")
+room = ExtResource("2_n5g8h")
+metadata/_custom_type_script = "uid://ba8fo6l2sq13h"
+
+[node name="TestRoom2" type="Node2D" parent="TestRooms" unique_id=807869897]
+position = Vector2(72, 172)
+script = ExtResource("1_s46c2")
+room = ExtResource("3_ke62j")
+metadata/_custom_type_script = "uid://ba8fo6l2sq13h"
+
+[node name="TestRoom3" type="Node2D" parent="TestRooms" unique_id=1448188048]
+position = Vector2(271, 168)
+script = ExtResource("1_s46c2")
+room = ExtResource("4_42ebo")
+metadata/_custom_type_script = "uid://ba8fo6l2sq13h"
+
+[node name="TestRoom4" type="Node2D" parent="TestRooms" unique_id=1546430974]
+position = Vector2(-212, 40)
+script = ExtResource("1_s46c2")
+room = ExtResource("5_uv5gq")
+metadata/_custom_type_script = "uid://ba8fo6l2sq13h"
+
+[node name="TestRoom5" type="Node2D" parent="TestRooms" unique_id=347386941]
+position = Vector2(190, -33)
+script = ExtResource("1_s46c2")
+room = ExtResource("6_5inrv")
+metadata/_custom_type_script = "uid://ba8fo6l2sq13h"
+
+[node name="TransitionMap" type="Node2D" parent="TestRooms" unique_id=567616757 node_paths=PackedStringArray("room_a", "room_b")]
+script = ExtResource("7_fck11")
+a_id = "815152895127744302"
+b_id = "6083661322634572667"
+room_a = NodePath("../TestRoom1")
+room_b = NodePath("../TestRoom2")
+a_transition = "bottom pit"
+b_transition = "top"
+metadata/_custom_type_script = "uid://xs3bc0fkw3b7"
+
+[node name="TransitionMap2" type="Node2D" parent="TestRooms" unique_id=270277260 node_paths=PackedStringArray("room_a", "room_b")]
+script = ExtResource("7_fck11")
+a_id = "5334607792808075375"
+b_id = "4186487155414809640"
+room_a = NodePath("../TestRoom2")
+room_b = NodePath("../TestRoom3")
+a_transition = "right"
+b_transition = "left"
+metadata/_custom_type_script = "uid://xs3bc0fkw3b7"
+
+[node name="TransitionMap3" type="Node2D" parent="TestRooms" unique_id=937167168 node_paths=PackedStringArray("room_a", "room_b")]
+script = ExtResource("7_fck11")
+a_id = "1034021066664473449"
+b_id = "5159733948614133737"
+room_a = NodePath("../TestRoom1")
+room_b = NodePath("../TestRoom4")
+a_transition = "lower left"
+b_transition = "bottom right"
+metadata/_custom_type_script = "uid://xs3bc0fkw3b7"
+
+[node name="TransitionMap4" type="Node2D" parent="TestRooms" unique_id=1402577044 node_paths=PackedStringArray("room_a", "room_b")]
+script = ExtResource("7_fck11")
+a_id = "6412849332114233563"
+b_id = "440045433977518209"
+room_a = NodePath("../TestRoom1")
+room_b = NodePath("../TestRoom4")
+a_transition = "upper left"
+b_transition = "top right"
+metadata/_custom_type_script = "uid://xs3bc0fkw3b7"
+
+[node name="TransitionMap5" type="Node2D" parent="TestRooms" unique_id=427432700 node_paths=PackedStringArray("room_a", "room_b")]
+script = ExtResource("7_fck11")
+a_id = "7748093260692918419"
+b_id = "2224854037497932651"
+room_a = NodePath("../TestRoom1")
+room_b = NodePath("../TestRoom5")
+a_transition = "right"
+b_transition = "left"
+metadata/_custom_type_script = "uid://xs3bc0fkw3b7"

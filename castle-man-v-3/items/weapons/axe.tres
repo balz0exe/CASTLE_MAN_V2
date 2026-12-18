@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://bql5ykl2i0my6"]
+
+[ext_resource type="Script" uid="uid://4sc3eqgmf17t" path="res://items/weapons/attack scripts/run_and_jump.gd" id="1_4vwst"]
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_6oqbb"]
+[ext_resource type="Texture2D" uid="uid://ek77eg7ct2p4" path="res://sprites/hand_axe.png" id="2_6oqbb"]
+
+[resource]
+script = ExtResource("1_6oqbb")
+name = "axe"
+sprite = ExtResource("2_6oqbb")
+sprite_offset = Vector2(5, 0)
+reach = -2
+combo = Array[int]([1])
+damage = 8.0
+knockback = 6.0
+speed = 0.5
+running_attack = ExtResource("1_4vwst")
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"
