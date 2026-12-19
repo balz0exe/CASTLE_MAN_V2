@@ -30,6 +30,7 @@ func enter(prev_state: String) -> void:
 		if c.up_held:
 			Global.animate_bouncing(actor.sprite)
 			actor.anim.play("attack up")
+			Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
 			actor.hit_box.position = Vector2(0, -15 - actor.weapon.reach)
 	else:
 		if c.combo_count < actor.weapon.combo.size(): c.combo_count += 1
@@ -49,6 +50,7 @@ func enter(prev_state: String) -> void:
 		c.combo_timer = c.combo_window
 		Global.animate_bouncing(actor.sprite)
 		actor.anim.play("attack " + str(actor.weapon.combo.get(c.combo_count-1)))
+		Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
 	await actor.anim.animation_finished
 	attacked = true
 	if version != actor.state_version:
@@ -61,8 +63,6 @@ func enter(prev_state: String) -> void:
 		actor.change_state("WalkState")
 
 func exit() -> void:
-	if attacked:
-		Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
 	
 	actor.hit_box.position = original_hitbox_pos
 	actor.hit_box.get_child(0).disabled = true

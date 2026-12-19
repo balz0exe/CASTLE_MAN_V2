@@ -18,6 +18,8 @@ func update(_delta: float) -> void:
 		actor.change_state("IdleState")
 	if c.jump_pressed:
 		actor.change_state("JumpState")
+	if c.throw_pressed:
+		actor.change_state("ThrowState")
 	if c.attack_pressed:
 		actor.change_state("AttackState")
 

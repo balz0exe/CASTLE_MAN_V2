@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dkbjfttieiltc" path="res://enviroment/rooms/world map/world_map.tscn" id="2_1hqhk"]
 [ext_resource type="Shader" uid="uid://csswkvgri0fa7" path="res://crunch_shader.gdshader" id="2_m1a6x"]
 [ext_resource type="PackedScene" uid="uid://d27hjr5hytolh" path="res://menus/inventory/InvUI.tscn" id="4_574k1"]
+[ext_resource type="Resource" uid="uid://mhrnpfoxo72f" path="res://menus/inventory/ranged_inventory.tres" id="4_dj8xu"]
 [ext_resource type="Resource" uid="uid://3u7l3bi6xpjr" path="res://menus/inventory/weapons_inventory.tres" id="4_ukqxm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m1a6x"]
@@ -32,24 +33,34 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1655317306]
+visible = false
 z_index = 8
 offset_right = 1728.0
-offset_bottom = 960.0
+offset_bottom = 984.0
 color = Color(0, 0, 0, 0.49803922)
 
 [node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=288569756]
 z_index = 8
 material = SubResource("ShaderMaterial_m1a6x")
 offset_right = 1736.0
-offset_bottom = 960.0
+offset_bottom = 984.0
 color = Color(0, 0, 0, 1)
 
-[node name="WeaponInv" parent="CanvasLayer" unique_id=2089364787 instance=ExtResource("4_574k1")]
-offset_left = 864.0
-offset_top = 480.0
-offset_right = 864.0
-offset_bottom = 480.0
+[node name="WeaponInv" parent="CanvasLayer" unique_id=85536527 instance=ExtResource("4_574k1")]
+offset_left = 160.0
+offset_top = 312.0
+offset_right = 160.0
+offset_bottom = 312.0
 inv = ExtResource("4_ukqxm")
+rect_size = Vector2(200, 500)
+
+[node name="RangedInv" parent="CanvasLayer" unique_id=2089364787 instance=ExtResource("4_574k1")]
+offset_left = 360.0
+offset_top = 312.0
+offset_right = 360.0
+offset_bottom = 312.0
+inv = ExtResource("4_dj8xu")
+rect_size = Vector2(200, 500)
 
 [node name="WorldMap" parent="CanvasLayer" unique_id=1606462116 instance=ExtResource("2_1hqhk")]
 position = Vector2(1360, 728)
@@ -58,12 +69,13 @@ position = Vector2(1360, 728)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/CanvasLayer" unique_id=1957054669]
 offset_left = 16.0
-offset_top = 720.0
+offset_top = 680.0
 offset_right = 1464.0
-offset_bottom = 944.0
+offset_bottom = 1136.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Controls:
 Move - arrow keys		Grab Rope - up arrow
 Jump - space bar		Open/Interact - x
 Run - left shift		Inventory - tab
-Attack - x		Dodge - c"
+Attack - x		Dodge - c
+Ranged Attack - z (hold then release)"

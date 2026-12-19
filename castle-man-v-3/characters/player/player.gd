@@ -64,6 +64,11 @@ func _physics_process(delta: float) -> void:
 		roll_timer -= delta
 		if roll_timer <= 0:
 			rolls = 2
+	if current_state_name == "ThrowState":
+		if weapon_sprite: weapon_sprite.visible = false
+	else:
+		if weapon_sprite: weapon_sprite.visible = true
+		if ranged_weapon_sprite: ranged_weapon_sprite.visible = false
 
 var blinking: bool = false
 

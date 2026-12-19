@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://r8kjut38nrk1" path="res://items/player interactions/chest.tscn" id="7_a82xb"]
 [ext_resource type="PackedScene" uid="uid://ed43spck58c4" path="res://characters/basic enemy/bat.tscn" id="8_l2ob5"]
 [ext_resource type="Resource" uid="uid://dc3161itgtr3n" path="res://items/weapons/sword.tres" id="8_vwpwn"]
+[ext_resource type="Resource" uid="uid://cnrpm3knwbimi" path="res://items/weapons/bow.tres" id="10_buose"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omodg"]
 size = Vector2(10, 96)
@@ -83,6 +84,10 @@ metadata/_custom_type_script = "uid://dc47f1asllu6b"
 position = Vector2(448, 580)
 shape = SubResource("RectangleShape2D_l2ob5")
 
-[node name="Chest" parent="." unique_id=2053270395 instance=ExtResource("7_a82xb")]
-position = Vector2(552, 256)
+[node name="Chest2" parent="." unique_id=463135334 instance=ExtResource("7_a82xb")]
+position = Vector2(521, 256)
 contents = ExtResource("8_vwpwn")
+
+[node name="Chest3" parent="." unique_id=739556587 instance=ExtResource("7_a82xb")]
+position = Vector2(472, 256)
+contents = ExtResource("10_buose")

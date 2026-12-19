@@ -15,6 +15,7 @@ var attack_held: bool = false
 var _jump_buffer: float = 0.0
 var _roll_buffer: float = 0.0
 var _attack_buffer: float = 0.0
+var _throw_buffer: float = 0.0
 
 # Attack combo
 var combo_count: int = 0
@@ -28,6 +29,13 @@ var jump_pressed: bool:
 	get:
 		if _jump_buffer > 0.0:
 			_jump_buffer = 0.0
+			return true
+		return false
+
+var throw_pressed: bool:
+	get:
+		if _throw_buffer > 0.0:
+			_throw_buffer = 0.0
 			return true
 		return false
 

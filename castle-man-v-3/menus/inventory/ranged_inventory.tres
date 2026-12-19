@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Inv" format=3 uid="uid://mhrnpfoxo72f"]
+
+[ext_resource type="Script" uid="uid://lkohxx74n4xa" path="res://menus/inventory/inv_resource.gd" id="1_pa77r"]
+
+[resource]
+script = ExtResource("1_pa77r")
+slot_size = Vector2(150, 150)
+metadata/_custom_type_script = "uid://lkohxx74n4xa"

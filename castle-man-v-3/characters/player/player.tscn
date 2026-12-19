@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://pelefu6qugdy" path="res://characters/player/die_state.gd" id="15_vcag3"]
 [ext_resource type="Script" uid="uid://40150sp14lpf" path="res://characters/universal states/hurt_state.gd" id="17_lcfw7"]
 [ext_resource type="Script" uid="uid://duwaljoby6kwq" path="res://characters/player/climb_state.gd" id="22_yybc7"]
+[ext_resource type="Script" uid="uid://qyj2e8wcivfp" path="res://characters/player/throw_state.gd" id="24_jgd8i"]
 
 [sub_resource type="Resource" id="Resource_8ldol"]
 script = ExtResource("2_j31ep")
@@ -225,6 +226,26 @@ atlas = ExtResource("2_onrkg")
 region = Rect2(448, 192, 64, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qp1es"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(0, 224, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pj1p"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(192, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a7m8"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(128, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3et5"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mbv2"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8v65i"]
 atlas = ExtResource("2_onrkg")
 region = Rect2(0, 224, 64, 32)
 
@@ -445,6 +466,31 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pj1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a7m8")
+}],
+"loop": 0,
+"name": &"throw",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3et5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mbv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8v65i")
+}],
+"loop": 0,
+"name": &"throw windup",
 "speed": 5.0
 }, {
 "frames": [{
@@ -1567,6 +1613,110 @@ tracks/3/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_jepfe"]
+resource_name = "throw"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"throw"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:position")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(9, 2), Vector2(12, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_iopkm"]
+resource_name = "throw windup"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"throw windup"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(11, 2), Vector2(8, 4), Vector2(1, 3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
 [sub_resource type="Animation" id="Animation_hqtel"]
 resource_name = "walk"
 length = 0.13333334
@@ -1661,6 +1811,8 @@ _data = {
 &"roll": SubResource("Animation_u1c27"),
 &"run": SubResource("Animation_ke0a4"),
 &"run jump": SubResource("Animation_qk7w8"),
+&"throw": SubResource("Animation_jepfe"),
+&"throw windup": SubResource("Animation_iopkm"),
 &"walk": SubResource("Animation_hqtel")
 }
 
@@ -1668,6 +1820,7 @@ _data = {
 collision_layer = 32
 script = ExtResource("1_eus45")
 combo_cooldown = 0.2
+monitor = true
 health = inf
 speed = 120.0
 acceleration = 20.0
@@ -1807,4 +1960,8 @@ metadata/_custom_type_script = "uid://clctangfgrdag"
 
 [node name="ClimbState" type="Node" parent="." unique_id=534775900]
 script = ExtResource("22_yybc7")
+metadata/_custom_type_script = "uid://clctangfgrdag"
+
+[node name="ThrowState" type="Node" parent="." unique_id=1544968607]
+script = ExtResource("24_jgd8i")
 metadata/_custom_type_script = "uid://clctangfgrdag"

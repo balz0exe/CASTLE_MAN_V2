@@ -13,6 +13,7 @@ signal state_changed
 @export var roll_strength: float = 50
 @export var damage_mod: float = 1.0
 @export var weapon: Weapon
+@export var ranged_weapon: Weapon
 
 @export var c: Controller
 @export var initial_state: StringName = &"IdleState"
@@ -150,30 +151,44 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 
 @onready var original_hitbox_pos = hit_box.position
 
+var ranged_weapon_sprite : Sprite2D
+var weapon_sprite : Sprite2D
+
 func equip_weapon(_weapon: Weapon):
 	
 	var new_weapon = _weapon
 	
 	var w
-	if is_in_group("player"):
-		hit_box.damage = new_weapon.damage
-		hit_box.knockback = new_weapon.knockback
 	w = Sprite2D.new()
+	if new_weapon.ranged:
+		
+		weapon_hand.add_child(w)
+		ranged_weapon = new_weapon
+		
+		ranged_weapon_sprite = w
+	else:
+		if is_in_group("player"):
+			hit_box.damage = new_weapon.damage
+			hit_box.knockback = new_weapon.knockback
+		
+		hit_box.position.x = original_hitbox_pos.x + new_weapon.reach
+		weapon_hand.add_child(w)
+		weapon = new_weapon
+		
+		weapon_sprite = w
+	
 	w.texture = new_weapon.sprite
 	w.position = new_weapon.sprite_offset
 	w.scale = new_weapon.scale
 	w.modulate = new_weapon.modulate
-	hit_box.position.x = original_hitbox_pos.x + new_weapon.reach
-	weapon_hand.add_child(w)
-	
-	weapon = new_weapon
+	w.hframes = new_weapon.h_frames
+	w.vframes = new_weapon.v_frames
 	
 func unequip_weapon():
-	if weapon == null:
-		return
-
 	weapon = null
-	weapon_hand.get_child(1).queue_free()
+	if weapon_sprite != null:
+		weapon_sprite.queue_free()
+
 	
 func on_hit(from):
 	var dir_x = sign(global_position.x - from.global_position.x)

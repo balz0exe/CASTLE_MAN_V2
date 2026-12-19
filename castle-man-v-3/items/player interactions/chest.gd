@@ -41,6 +41,18 @@ func interaction_behavior():
 	sprite.play()
 	Global.interacted_objects.append(id)
 	if contents is Weapon:
-		Global.add_item_to_inv(contents, Global.weapon_inv)
-		if Global.player.weapon == null:
+		var inv
+		if contents.ranged == true:
+			inv = Global.ranged_inv
+		else:
+			inv = Global.weapon_inv
+		
+		Global.add_item_to_inv(contents, inv)
+
+		if (Global.player.weapon == null and !contents.ranged):
+			await Global.wait_for_seconds(0.1)
+			Global.player.equip_weapon(contents)
+
+		if (Global.player.ranged_weapon == null and contents.ranged):
+			await Global.wait_for_seconds(0.1)
 			Global.player.equip_weapon(contents)

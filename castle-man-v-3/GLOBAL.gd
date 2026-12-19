@@ -28,6 +28,7 @@ var room: Node2D
 @onready var fade = $CanvasLayer/FadeScreen
 @onready var hue = $CanvasLayer/ColorRect
 @onready var world_map = $CanvasLayer/WorldMap
+@onready var canvas = $CanvasLayer
 var active_player = null  # Current music player
 var inactive_player = null  # Queued music player
 var current_music_path := ""  # Track path to prevent reloading same music
@@ -50,12 +51,24 @@ func _ready() -> void:
 	is_ready = true
 	fade_out_sprite(fade)
 	hue.color = COLOR
+	
+	for n in canvas.get_children():
+		if n is InvUI:
+			inv_pages.append(n)
+	inv_pages[0].is_selected_page = true
 
 # =========================================
 # INVENTORY SYSTEM
 # =========================================
 
+var inv_pages : Array[InvUI]:
+	set(value):
+		print(value)
+		inv_pages = value
+var selected_page : = 0
+
 @onready var weapon_inv: InvUI = $CanvasLayer/WeaponInv
+@onready var ranged_inv: InvUI = $CanvasLayer/RangedInv
 
 var show_inv: = false
 
@@ -63,23 +76,36 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("inv"):
 		if !show_inv:
 			show_inv = true
-			weapon_inv.visible = true
+			for i in inv_pages:
+				i.visible = true
 			player.c.override = true
-			weapon_inv.update_selection()
+			for i in inv_pages:
+				i.update_selection()
 		else:
 			show_inv = false
-			weapon_inv.visible = false
+			for i in inv_pages:
+				i.visible = false
 			player.c.override = false
 
 	if show_inv:
+		if Input.is_action_just_pressed("ui_right"):
+			if selected_page != inv_pages.size() - 1 and !inv_pages[selected_page+1].slots == []:
+				selected_page += 1
+				inv_pages[selected_page].is_selected_page = true
+				inv_pages[selected_page-1].is_selected_page = false
+		if Input.is_action_just_pressed("ui_left") and !inv_pages[selected_page-1].slots == []:
+			if selected_page != 0:
+				selected_page -= 1
+				inv_pages[selected_page].is_selected_page = true
+				inv_pages[selected_page+1].is_selected_page = false
 		if Input.is_action_just_pressed("ui_up"):
-			if weapon_inv.selected > 0:
-				weapon_inv.selected -= 1
-				weapon_inv.update_selection()
+			if inv_pages[selected_page].selected > 0:
+				inv_pages[selected_page].selected -= 1
+				inv_pages[selected_page].update_selection()
 		if Input.is_action_just_pressed("ui_down"):
-			if weapon_inv.selected < weapon_inv.slots.size() - 1:
-				weapon_inv.selected += 1
-				weapon_inv.update_selection()
+			if inv_pages[selected_page].selected < inv_pages[selected_page].slots.size() - 1:
+				inv_pages[selected_page].selected += 1
+				inv_pages[selected_page].update_selection()
 
 func add_item_to_inv(item: Resource, inv: InvUI):
 	item = item.duplicate()

@@ -3,9 +3,13 @@ class_name PlayerController
 extends Controller
 
 var override := false
+var attack_hold_timer := 0.0
+var attack_hold_time := 0.3
 
 func init(actor_ref: Character) -> void:
 	super(actor_ref)
+
+var interaction_held: = false
 
 func update(delta: float) -> void:
 	if actor.current_state_name == "DieState" or override:
@@ -25,9 +29,9 @@ func update(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("roll"):
 		_roll_buffer = buffer_window
-		
-	if Input.is_action_just_pressed("attack"):
-		_attack_buffer = buffer_window
+
+	if Input.is_action_just_pressed("throw"):
+		_throw_buffer = buffer_window
 		
 	if Input.is_action_pressed("sprint"):
 		sprint_held = true
@@ -45,10 +49,15 @@ func update(delta: float) -> void:
 		up_held = false
 
 	if Input.is_action_pressed("attack"):
-		attack_held = true
+		interaction_held = true
 	else:
-		attack_held = false
+		interaction_held = false
+	
+	if Input.is_action_just_pressed("attack"):
+		_attack_buffer = buffer_window
+		
 
 	if combo_timer > 0:
 		combo_timer -= delta
 		if combo_timer <= 0: combo_count = 0
+		

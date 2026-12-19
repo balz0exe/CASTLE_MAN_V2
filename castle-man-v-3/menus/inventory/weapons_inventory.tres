@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_oeb6c")
+slot_size = Vector2(150, 50)
 metadata/_custom_type_script = "uid://lkohxx74n4xa"

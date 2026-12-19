@@ -7,19 +7,18 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_tijif")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1151080624]
-custom_minimum_size = Vector2(1000, 500)
-layout_mode = 0
-offset_left = -500.0
-offset_top = -250.0
-offset_right = 500.0
-offset_bottom = 250.0
-color = Color(0, 0, 0, 0.32941177)
-
-[node name="GridContainer" type="GridContainer" parent="." unique_id=563315449]
-custom_minimum_size = Vector2(944, 432)
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1582095539]
 layout_mode = 0
 offset_left = -472.0
-offset_top = -216.0
+offset_top = -248.0
 offset_right = 472.0
-offset_bottom = 216.0
+offset_bottom = 252.0
+
+[node name="ColorRect" type="ColorRect" parent="CenterContainer" unique_id=1151080624]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+color = Color(0, 0, 0, 0.32941177)
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer" unique_id=563315449]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2

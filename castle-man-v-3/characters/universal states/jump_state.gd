@@ -30,6 +30,8 @@ func update(_delta: float) -> void:
 			actor.change_state("RunState")
 		else:
 			actor.change_state("WalkState")
+	if c.throw_pressed:
+		actor.change_state("ThrowState")
 	if c.attack_pressed:
 		actor.change_state("AttackState")
 	if c.jump_released and actor.velocity.y <= 0:

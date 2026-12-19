@@ -27,6 +27,8 @@ func update(delta: float) -> void:
 		actor.change_state("JumpState")
 	if c.roll_pressed:
 		actor.change_state("RollState")
+	if c.throw_pressed:
+		actor.change_state("ThrowState")
 	if c.attack_pressed:
 		actor.change_state("AttackState")
 	if !actor.is_on_floor():
