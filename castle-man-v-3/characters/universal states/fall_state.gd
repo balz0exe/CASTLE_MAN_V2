@@ -9,7 +9,7 @@ func can_enter(_prev_state: String) -> bool:
 	else:
 		return true
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	actor.anim.play("fall")
 
 func update(_delta: float) -> void:
@@ -23,8 +23,8 @@ func update(_delta: float) -> void:
 	if c.attack_pressed:
 		actor.change_state("AttackState")
 
-func exit() -> void:
-	if not version <= 1 and actor.is_in_group("player"):
+func exit(v) -> void:
+	if not v <= 1 and actor.is_in_group("player"):
 		Global.play_sfx(load("uid://dxodflxngvnrs"), Global.sfx_volume, actor)
 
 func can_exit(_next_state: String) -> bool:

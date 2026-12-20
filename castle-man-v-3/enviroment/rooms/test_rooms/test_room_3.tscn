@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://s82s3vunnbxm" path="res://characters/player/player.tscn" id="5_2lh2k"]
 [ext_resource type="PackedScene" uid="uid://b8gce20a2hpup" path="res://characters/advanced enemy/skeleton.tscn" id="6_11hcb"]
 [ext_resource type="Resource" uid="uid://dc3161itgtr3n" path="res://items/weapons/sword.tres" id="7_ek01e"]
+[ext_resource type="PackedScene" uid="uid://bo3fxsfebjuhn" path="res://characters/advanced enemy/mushroom_brute.tscn" id="8_forcl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_km1ak"]
 size = Vector2(10, 96)
@@ -23,15 +24,6 @@ tile_map_data = PackedByteArray("AAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAA
 [node name="Player" parent="." unique_id=1793719213 instance=ExtResource("5_2lh2k")]
 position = Vector2(-24, 0)
 
-[node name="Skeleton" parent="." unique_id=798811327 instance=ExtResource("6_11hcb")]
-position = Vector2(1088, 248)
-patrol = false
-weapon = ExtResource("7_ek01e")
-
-[node name="Skeleton2" parent="." unique_id=1107972783 instance=ExtResource("6_11hcb")]
-position = Vector2(1208, 248)
-weapon = null
-
 [node name="TransitionArea" type="Area2D" parent="." unique_id=1620766193]
 position = Vector2(736, 216)
 script = ExtResource("4_t7lg8")
@@ -43,3 +35,11 @@ metadata/_custom_type_script = "uid://dc47f1asllu6b"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=1774736769]
 position = Vector2(-5, -8)
 shape = SubResource("RectangleShape2D_km1ak")
+
+[node name="MushroomBrute" parent="." unique_id=888811650 instance=ExtResource("8_forcl")]
+position = Vector2(1152, 256)
+monitor = true
+
+[node name="Skeleton" parent="." unique_id=798811327 instance=ExtResource("6_11hcb")]
+position = Vector2(1064, 248)
+weapon = ExtResource("7_ek01e")

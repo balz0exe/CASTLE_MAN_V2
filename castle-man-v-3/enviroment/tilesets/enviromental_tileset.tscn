@@ -11,5 +11,5 @@ scenes/2/scene = ExtResource("2_85msq")
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetScenesCollectionSource_85msq")
 
-[node name="EnviromentalLayer" type="TileMapLayer" unique_id=264139442]
+[node name="EnviromentalLayer" type="TileMapLayer" unique_id=264139442 groups=["enviroment"]]
 tile_set = SubResource("TileSet_tmm6e")

@@ -4,10 +4,10 @@ var _prev_state
 
 @export var air_drag: float = 2
 
-func enter(prev_state: String) -> void:
+func enter(prev_state: String, v) -> void:
 	if actor.is_in_group("player"):
 		actor.coyote_timer = 0
-		if not version <= 1: Global.play_sfx_pitched(load("uid://idkviefbc8p2"), Global.sfx_volume, actor, 0.8)
+		if not v <= 1: Global.play_sfx_pitched(load("uid://idkviefbc8p2"), Global.sfx_volume, actor, 0.8)
 	_prev_state = prev_state
 	if prev_state == "RunState" or prev_state == "RollState":
 		actor.anim.play("run jump") 

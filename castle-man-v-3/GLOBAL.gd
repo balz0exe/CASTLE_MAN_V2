@@ -14,7 +14,7 @@ var COLOR: Color = Color(0.608, 0.0, 0.263, 0.149)
 # Maintains a pool of reusable AudioStreamPlayer2D nodes to avoid constant allocation.
 # This improves performance for games with lots of sound effects.
 var sfx_pool: Array[AudioStreamPlayer2D] = []
-var sfx_volume: int = -9  # Default volume in dB
+var sfx_volume: int = -24  # Default volume in dB
 
 # =========================================
 # MUSIC SYSTEM
@@ -71,21 +71,27 @@ var selected_page : = 0
 @onready var ranged_inv: InvUI = $CanvasLayer/RangedInv
 
 var show_inv: = false
+var can_change_inv: = false
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("inv"):
-		if !show_inv:
-			show_inv = true
-			for i in inv_pages:
-				i.visible = true
-			player.c.override = true
-			for i in inv_pages:
-				i.update_selection()
-		else:
+func inv_physics_process(_delta: float) -> void:
+	
+	if player.c.inv_pressed:
+		if show_inv:
 			show_inv = false
-			for i in inv_pages:
-				i.visible = false
-			player.c.override = false
+		else:
+			show_inv = true
+		
+	if show_inv:
+		player.c.move_dir = 0
+		for i in inv_pages:
+			i.visible = true
+		player.c.override = true
+		for i in inv_pages:
+			i.update_selection()
+	else:
+		for i in inv_pages:
+			i.visible = false
+		player.c.override = false
 
 	if show_inv:
 		if Input.is_action_just_pressed("ui_right"):
@@ -98,11 +104,11 @@ func _process(_delta: float) -> void:
 				selected_page -= 1
 				inv_pages[selected_page].is_selected_page = true
 				inv_pages[selected_page+1].is_selected_page = false
-		if Input.is_action_just_pressed("ui_up"):
+		if Input.is_action_just_pressed("ui_up") and can_change_inv:
 			if inv_pages[selected_page].selected > 0:
 				inv_pages[selected_page].selected -= 1
 				inv_pages[selected_page].update_selection()
-		if Input.is_action_just_pressed("ui_down"):
+		if Input.is_action_just_pressed("ui_down") and can_change_inv:
 			if inv_pages[selected_page].selected < inv_pages[selected_page].slots.size() - 1:
 				inv_pages[selected_page].selected += 1
 				inv_pages[selected_page].update_selection()
@@ -125,7 +131,9 @@ var player_stats: Dictionary[StringName, Variant] = {
 	"weapon": null,
 	"state": null,
 	"direction": null,
-	"offset": null
+	"offset": null,
+	"ranged weapon": null,
+	"ammo": 0
 }
 
 var target_transition_id: String = ""
@@ -191,6 +199,8 @@ var pause_timer: float = 0.0
 var pause_cooldown: float = 0.3
 
 func _physics_process(delta: float) -> void:
+	inv_physics_process(delta)
+	
 	if pause_timer > 0:
 		pause_timer -= 1 * delta
 

@@ -106,7 +106,7 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_wijl4")
 
-[node name="Map" type="TileMapLayer" unique_id=604341355]
+[node name="Map" type="TileMapLayer" unique_id=604341355 groups=["enviroment"]]
 z_index = -2
 z_as_relative = false
 tile_set = SubResource("TileSet_fpo3a")

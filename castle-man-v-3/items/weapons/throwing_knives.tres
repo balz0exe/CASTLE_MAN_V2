@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://neh65gclqmp8"]
+
+[ext_resource type="Texture2D" uid="uid://dl65m82v2mn4u" path="res://sprites/throwing_knife.png" id="1_wq07h"]
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_y7ed7"]
+
+[resource]
+script = ExtResource("1_y7ed7")
+name = "throwing knives"
+sprite = ExtResource("1_wq07h")
+damage = 5.0
+ranged = true
+projectile_type = "Sprite"
+projectile_sprite = ExtResource("1_wq07h")
+projectile_hframes = 4
+ammo_count = 5
+windup_speed = 2.0
+animate = true
+h_frames = 4
+animation = Array[int]([0, 1, 2, 3])
+anim_speed = 0.1
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"

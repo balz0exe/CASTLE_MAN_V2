@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dc47f1asllu6b" path="res://enviroment/rooms/transition_area.gd" id="6_7xo5g"]
 [ext_resource type="PackedScene" uid="uid://r8kjut38nrk1" path="res://items/player interactions/chest.tscn" id="7_m6b0s"]
 [ext_resource type="Resource" uid="uid://bql5ykl2i0my6" path="res://items/weapons/axe.tres" id="8_vo34b"]
+[ext_resource type="Resource" uid="uid://neh65gclqmp8" path="res://items/weapons/throwing_knives.tres" id="9_vo34b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_70rqa"]
 size = Vector2(10, 32)
@@ -44,3 +45,7 @@ shape = SubResource("RectangleShape2D_70rqa")
 [node name="Chest" parent="." unique_id=2053270395 instance=ExtResource("7_m6b0s")]
 position = Vector2(1072, -192)
 contents = ExtResource("8_vo34b")
+
+[node name="Chest4" parent="." unique_id=1602686089 instance=ExtResource("7_m6b0s")]
+position = Vector2(848, -192)
+contents = ExtResource("9_vo34b")

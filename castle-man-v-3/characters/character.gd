@@ -14,6 +14,7 @@ signal state_changed
 @export var damage_mod: float = 1.0
 @export var weapon: Weapon
 @export var ranged_weapon: Weapon
+var ranged_weapon_ammo: float = 0
 
 @export var c: Controller
 @export var initial_state: StringName = &"IdleState"
@@ -35,6 +36,9 @@ signal hit(from)
 signal take_damage(damage, knockback, from)
 
 func _ready() -> void:
+	if !is_in_group("player"):
+		ranged_weapon_ammo = INF
+	
 	weapon_hand.get_child(0).visible = false
 	
 	# Resources set in the editor are shared between instances of a scene,
@@ -56,11 +60,13 @@ func _ready() -> void:
 		initial_state = "IdleState"
 
 	current_state = states[initial_state]
-	current_state.enter("null")
+	current_state.enter("null", state_version)
 	current_state_name = current_state.name
 	
 	if weapon != null:
 		equip_weapon(weapon)
+	if ranged_weapon != null:
+		equip_weapon(ranged_weapon)
 		#if is_in_group("player"):
 			#Global.add_item_to_inv(weapon, Global.weapon_inv)
 	
@@ -133,11 +139,9 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 		new_state.data = {}            # rejected, don't leave stale data behind
 		return
 
-	if monitor: print(name+" changed state to "+ _new_state_name, " version: ", state_version+1)
-
 	var prev_state := current_state_name
 	
-	current_state.exit()
+	current_state.exit(state_version)
 	
 	if current_state_name == "UniqueState":
 		current_state.queue_free()
@@ -145,9 +149,9 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 	current_state = new_state
 	current_state_name = _new_state_name
 	state_version += 1
-	current_state.version = state_version
-	current_state.enter(prev_state)
+	current_state.enter(prev_state, state_version)
 	state_changed.emit()
+	if monitor: print(name+" changed state to "+ _new_state_name, " version: ", state_version)
 
 @onready var original_hitbox_pos = hit_box.position
 
@@ -166,6 +170,14 @@ func equip_weapon(_weapon: Weapon):
 		ranged_weapon = new_weapon
 		
 		ranged_weapon_sprite = w
+		if is_in_group("player"):
+			print("global ammo: ",str(Global.player_stats["ammo"]))
+			if Global.player_stats["ammo"] != 0:
+				ranged_weapon_ammo = Global.player_stats["ammo"]
+			else:
+				ranged_weapon_ammo = ranged_weapon.ammo_count
+			print("ammo: ",str(ranged_weapon_ammo))
+		
 	else:
 		if is_in_group("player"):
 			hit_box.damage = new_weapon.damage
@@ -188,6 +200,11 @@ func unequip_weapon():
 	weapon = null
 	if weapon_sprite != null:
 		weapon_sprite.queue_free()
+
+func unequip_ranged():
+	ranged_weapon = null
+	if ranged_weapon_sprite != null:
+		ranged_weapon_sprite.queue_free()
 
 	
 func on_hit(from):

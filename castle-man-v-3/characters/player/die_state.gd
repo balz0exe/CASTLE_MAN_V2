@@ -1,7 +1,7 @@
 #die_state.gd
 extends State
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	actor.dead = true
 	actor.anim.play("die")
 

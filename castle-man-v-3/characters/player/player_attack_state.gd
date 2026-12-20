@@ -13,7 +13,7 @@ func can_enter(_prev_state) -> bool:
 
 var original_hitbox_pos
 
-func enter(prev_state: String) -> void:
+func enter(prev_state: String, v) -> void:
 	original_hitbox_pos = actor.hit_box.position
 	actor.anim.speed_scale = actor.weapon.speed
 	attacked = false
@@ -53,7 +53,7 @@ func enter(prev_state: String) -> void:
 		Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
 	await actor.anim.animation_finished
 	attacked = true
-	if version != actor.state_version:
+	if v != actor.state_version:
 		return
 	if !actor.is_on_floor():
 		actor.change_state("FallState")
@@ -62,7 +62,7 @@ func enter(prev_state: String) -> void:
 	else:
 		actor.change_state("WalkState")
 
-func exit() -> void:
+func exit(_v) -> void:
 	
 	actor.hit_box.position = original_hitbox_pos
 	actor.hit_box.get_child(0).disabled = true

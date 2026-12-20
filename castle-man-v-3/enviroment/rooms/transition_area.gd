@@ -10,7 +10,9 @@ var player_stats: Dictionary[StringName, Variant] = {
 	"weapon": null,
 	"state": null,
 	"direction": null,
-	"offset": null
+	"offset": null,
+	"ranged weapon": null,
+	"ammo": null
 }
 
 @export var transition_name: String = ""
@@ -65,13 +67,15 @@ func _on_body_entered(body: Node2D) -> void:
 	if target.is_empty():
 		push_warning("No TransitionMap found for ID: " + id)
 		return
-	
+	 
 	player_stats["offset"] = get_child(0).global_position - Global.get_player().global_position
 	player_stats["velocity"] = Global.get_player().velocity
 	player_stats["health"] = Global.get_player().health
 	player_stats["state"] = Global.get_player().current_state_name
 	player_stats["weapon"] = Global.get_player().weapon
-	player_stats["direction"] = Global.get_player().direction
+	player_stats["direction"] = Global.get_player().pivot.scale.x
+	player_stats["ranged weapon"] = Global.get_player().ranged_weapon
+	player_stats["ammo"] = Global.get_player().ranged_weapon_ammo
 	
 	Global.fade_in_sprite(Global.fade, 0.2)
 	

@@ -1615,7 +1615,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_jepfe"]
 resource_name = "throw"
-length = 0.15
+length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1623,7 +1623,7 @@ tracks/0/path = NodePath("Pivot/AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
@@ -1647,7 +1647,7 @@ tracks/2/path = NodePath("Pivot/WeaponHand:rotation")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
@@ -1659,7 +1659,7 @@ tracks/3/path = NodePath("Pivot/WeaponHand:position")
 tracks/3/interp = 0
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.1),
+"times": PackedFloat32Array(0, 0.06666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(9, 2), Vector2(12, 0)]
@@ -1861,7 +1861,7 @@ shape = SubResource("RectangleShape2D_km1ak")
 
 [node name="InteractionBubble" type="Area2D" parent="." unique_id=1726879411]
 position = Vector2(0, -8)
-collision_layer = 0
+collision_layer = 32
 collision_mask = 32
 script = ExtResource("6_5mkjs")
 
@@ -1941,6 +1941,11 @@ metadata/_custom_type_script = "uid://clctangfgrdag"
 
 [node name="FallState" type="Node" parent="." unique_id=926063836]
 script = ExtResource("14_d2agh")
+type = null
+ai_weight = null
+ai_min_range = null
+ai_max_range = null
+ai_cooldown = null
 metadata/_custom_type_script = "uid://clctangfgrdag"
 
 [node name="RollState" type="Node" parent="." unique_id=721308597]

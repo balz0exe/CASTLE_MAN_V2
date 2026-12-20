@@ -12,13 +12,22 @@ func init(actor_ref: Character) -> void:
 var interaction_held: = false
 
 func update(delta: float) -> void:
-	if actor.current_state_name == "DieState" or override:
+	if actor.current_state_name == "DieState":
 		move_dir = 0
 		up_held = false
 		down_held = false
 		attack_held = false
 		sprint_held = false
 		return
+
+	if Input.is_action_just_pressed("inv"):
+		inv_pressed = true
+	else:
+		inv_pressed = false
+
+	if override:
+		return
+
 	super.update(delta) # Counts down the timers in Controller
 	
 	move_dir = Input.get_axis("ui_left", "ui_right")

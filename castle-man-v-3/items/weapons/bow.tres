@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://cnrpm3knwbimi"]
 
 [ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_i6mmw"]
+[ext_resource type="Texture2D" uid="uid://bk2qswg22fow7" path="res://sprites/arrow.png" id="1_w4gmw"]
 [ext_resource type="Texture2D" uid="uid://dml7j615atqlm" path="res://sprites/bow.png" id="2_08i0u"]
 
 [resource]
@@ -8,10 +9,12 @@ script = ExtResource("1_i6mmw")
 name = "bow"
 sprite = ExtResource("2_08i0u")
 ranged = true
+projectile_type = "Sprite"
+projectile_sprite = ExtResource("1_w4gmw")
 windup_speed = 0.6
 scale = Vector2(1, 0.6)
 animate = true
-h_frames = 4
+h_frames = 3
 animation = Array[int]([0, 1, 2])
 anim_speed = 0.4
 metadata/_custom_type_script = "uid://vq1cusq8ig5w"

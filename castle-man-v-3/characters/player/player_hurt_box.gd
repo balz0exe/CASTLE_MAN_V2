@@ -12,10 +12,11 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		if body.health <= 0 or hit_by.has(body) or owner.invincible:
 			return
-		if hurt_sfx != "":
-			Global.play_sfx(load(hurt_sfx), 0, owner)
 		hit_by.append(body)
 		owner.emit_signal("take_damage", 10*body.damage_mod, 4, body)
+		if hurt_sfx != "":
+			Global.play_sfx(load(hurt_sfx), Global.sfx_volume, owner)
+			print("played hurt")
 		Global.hit_pause(0.05, 0.3)
 
 func _on_body_exited(body: Node2D) -> void:

@@ -3,6 +3,7 @@ class_name InteractionObject
 
 @export var press_to_activate: bool = true
 @export var held_interaction: bool = false
+@export var one_time_use: bool = false
 
 func _ready() -> void:
 	collision_mask = 32
@@ -18,6 +19,7 @@ var can_interact: bool = true
 var player: Character = null
 
 func _on_area_entered(area):
+	print(name, " area_entered by ", area.name, " owner=", area.owner)
 	if area.owner.is_in_group("player") and can_interact:
 		player = area.owner
 		
@@ -40,7 +42,8 @@ func _physics_process(_delta):
 			interaction_behavior()
 	elif player.c.interaction_held:
 		interaction_behavior()
-		can_interact = false
+		if one_time_use:
+			can_interact = false
 		interaction_off()
 
 func interaction_off():

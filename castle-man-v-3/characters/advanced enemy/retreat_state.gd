@@ -11,7 +11,7 @@ func can_enter(_prev_state: String) -> bool:
 	else:
 		return true
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	actor.anim.play_backwards("walk")
 	time = randf_range(2, 3)
 

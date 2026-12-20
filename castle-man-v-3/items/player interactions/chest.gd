@@ -1,3 +1,4 @@
+#chest.gd
 extends InteractionObject
 
 var id

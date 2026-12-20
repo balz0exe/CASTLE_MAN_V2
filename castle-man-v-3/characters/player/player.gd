@@ -28,6 +28,8 @@ func enter_room():
 		
 		health = Global.player_stats["health"]
 		weapon = Global.player_stats["weapon"]
+		pivot.scale.x = Global.player_stats["direction"]
+		ranged_weapon = Global.player_stats["ranged weapon"]
 		if Global.player_stats["state"] == "JumpState" and velocity.y > 0:
 			initial_state = "IdleState"
 		else:

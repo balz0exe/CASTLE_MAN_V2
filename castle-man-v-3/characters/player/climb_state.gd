@@ -3,7 +3,7 @@ extends State
 
 var climable: Node2D
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	actor.velocity.x = 0
 	segments.clear()
 	actor.soft_coll.get_child(0).disabled = true
@@ -105,7 +105,7 @@ func update(delta: float) -> void:
 		actor.velocity.x += rope_velocity.x *1.5
 	
 	
-func exit() -> void:
+func exit(_v) -> void:
 	actor.fall_factor = 0.0
 	actor.sprite.rotation = 0
 	actor.soft_coll.get_child(0).disabled = false

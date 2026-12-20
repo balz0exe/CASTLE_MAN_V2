@@ -1,7 +1,7 @@
 #enemy_die_state.gd
 extends State
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	if Global.dead_enemies.has(actor.id):
 		push_error("duplicate enemy id: " + actor.id)
 	Global.dead_enemies.append(actor.id)

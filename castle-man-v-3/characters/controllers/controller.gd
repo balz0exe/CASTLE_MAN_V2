@@ -10,6 +10,7 @@ var sprint_held: bool = false
 var up_held: bool = false
 var down_held: bool = false
 var attack_held: bool = false
+var inv_pressed: bool = false
 
 # Internal timers
 var _jump_buffer: float = 0.0

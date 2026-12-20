@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b84lsaniuimf3"]
+
+[ext_resource type="Script" uid="uid://oarmbwt8dlqp" path="res://items/player interactions/bon_fire.gd" id="1_yjwu3"]
+[ext_resource type="PackedScene" uid="uid://chodq11xoucod" path="res://particle fx/fire.tscn" id="2_yjwu3"]
+[ext_resource type="Texture2D" uid="uid://cto5sdod7bic1" path="res://sprites/tile_map_v2.png" id="3_6r0xy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vfot"]
+size = Vector2(76, 20)
+
+[node name="BonFire" type="Area2D" unique_id=2109672708]
+script = ExtResource("1_yjwu3")
+metadata/_custom_type_script = "uid://b34nafum627jw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=36135742]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_1vfot")
+
+[node name="ball3" parent="." unique_id=1639582291 instance=ExtResource("2_yjwu3")]
+position = Vector2(2.0000007, -3)
+scale = Vector2(0.025, 0.025)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1358895008]
+position = Vector2(-3, -16)
+texture = ExtResource("3_6r0xy")
+hframes = 18
+vframes = 18
+frame = 22
+
+[node name="Node2D" type="Node2D" parent="." unique_id=723315691]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=202362165]
+offset_left = -13.0
+offset_top = -48.0
+offset_right = 27.0
+offset_bottom = -8.0
+text = "[ x ]
+"

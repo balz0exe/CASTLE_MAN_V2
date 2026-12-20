@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bvvsmsgncn6i1" path="res://sprites/chest.png" id="2_iphn0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uo52h"]
+size = Vector2(48, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jfvke"]
 atlas = ExtResource("2_iphn0")
@@ -50,6 +51,7 @@ animations = [{
 
 [node name="Chest" type="Area2D" unique_id=2053270395]
 script = ExtResource("1_iphn0")
+one_time_use = true
 metadata/_custom_type_script = "uid://b34nafum627jw"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1842439384]

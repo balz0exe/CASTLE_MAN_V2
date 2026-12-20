@@ -5,7 +5,7 @@ var hurt_timer: float = 0.0
 @export var hurt_time: float = 0.1
 @export var hurt_sfx: String = ""
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	actor.anim.play("hurt")
 	hurt_timer = hurt_time
 	if data.has("kb"):

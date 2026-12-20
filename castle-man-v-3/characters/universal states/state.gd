@@ -3,7 +3,6 @@ class_name State
 extends Node
 
 var actor: Character
-var version := 0
 var c: Controller
 var data: Dictionary = {}
 
@@ -13,13 +12,13 @@ var data: Dictionary = {}
 @export var ai_min_range: float = 0.0     # only usable at least this far from the target
 @export var ai_max_range: float = 1000.0  # ...and no farther than this
 @export var ai_cooldown: float = 0.0      # seconds before this attack can be picked again
+@export var sfx: AudioStreamWAV
 var ai_ready_at: int = 0
 
 func get_max_range() -> float:
 	return ai_max_range
-
-func enter(_prev_state: String) -> void: pass
-func exit() -> void: pass
+func enter(_prev_state: String, _version: int) -> void: pass
+func exit( _version : int) -> void: pass
 func update(_delta: float) -> void: pass
 func can_enter(_prev_state: String) -> bool: return true
 func can_exit(_next_state: String) -> bool: return true

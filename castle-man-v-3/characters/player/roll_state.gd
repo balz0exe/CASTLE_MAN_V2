@@ -6,8 +6,8 @@ var original_move_dir : float
 
 @export var roll_iframes: float = 0.1
 
-func enter(_prev_state: String) -> void:
-	if not version <= 1:
+func enter(_prev_state: String, v) -> void:
+	if not v <= 1:
 		Global.play_sfx_pitched(load("uid://idkviefbc8p2"), Global.sfx_volume, actor, 0.8)
 	actor.rolls -= 1
 	Global.flash_sprite(actor.sprite)
@@ -19,7 +19,7 @@ func enter(_prev_state: String) -> void:
 	actor.velocity.x = clamp(actor.velocity.x, -actor.speed*3, actor.speed*3)
 	timer = roll_time
 
-func exit() -> void:
+func exit(_v) -> void:
 	actor.roll_timer = actor.roll_cooldown
 	if actor.has_method("give_iframes"):
 		actor.give_iframes(roll_iframes)

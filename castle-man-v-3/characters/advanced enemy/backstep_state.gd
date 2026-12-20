@@ -3,7 +3,7 @@ extends State
 var time: float = 0.3
 var t: float
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	t = time
 	actor.face_towards(Global.get_player())
 	actor.anim.play("jump")

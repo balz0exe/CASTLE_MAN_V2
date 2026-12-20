@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ed43spck58c4" path="res://characters/basic enemy/bat.tscn" id="8_l2ob5"]
 [ext_resource type="Resource" uid="uid://dc3161itgtr3n" path="res://items/weapons/sword.tres" id="8_vwpwn"]
 [ext_resource type="Resource" uid="uid://cnrpm3knwbimi" path="res://items/weapons/bow.tres" id="10_buose"]
+[ext_resource type="PackedScene" uid="uid://b84lsaniuimf3" path="res://items/player interactions/bon_fire.tscn" id="11_lu0e7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omodg"]
 size = Vector2(10, 96)
@@ -33,7 +34,7 @@ tile_map_data = PackedByteArray("AAATAAgAAAAAAAAAAgAQAAoAAAAAAAAAAQAKAAoAAAAAAAA
 position = Vector2(624, 256)
 
 [node name="Bat" parent="." unique_id=991763789 instance=ExtResource("8_l2ob5")]
-position = Vector2(208, 112)
+position = Vector2(200, 368)
 patrol_range = 32.0
 patrol = true
 
@@ -89,5 +90,8 @@ position = Vector2(521, 256)
 contents = ExtResource("8_vwpwn")
 
 [node name="Chest3" parent="." unique_id=739556587 instance=ExtResource("7_a82xb")]
-position = Vector2(472, 256)
+position = Vector2(248, 480)
 contents = ExtResource("10_buose")
+
+[node name="BonFire" parent="." unique_id=2109672708 instance=ExtResource("11_lu0e7")]
+position = Vector2(352, 224)

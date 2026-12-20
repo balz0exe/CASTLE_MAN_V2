@@ -1,9 +1,11 @@
 extends State
 
 @export var run_factor: float = 1.5
+var prev_move_dir
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	actor.anim.play("run")
+	prev_move_dir = actor.c.move_dir
 
 func update(delta: float) -> void:
 	actor.velocity.x = move_toward(actor.velocity.x, c.move_dir * actor.speed*run_factor, actor.acceleration)
@@ -40,5 +42,5 @@ func update_sfx(delta):
 		if sfx_timer <= 0:
 			playing_sfx = false
 
-func exit() -> void:
+func exit(_v) -> void:
 	pass

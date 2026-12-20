@@ -55,6 +55,7 @@ func update_selection():
 			s.color_rect.visible = true
 			if s.item is Weapon and Global.player:
 					if !s.item.ranged: Global.player.unequip_weapon()
+					else: Global.player.unequip_ranged()
 					Global.player.equip_weapon(s.item)
 		else:
 			s.color_rect.visible = false

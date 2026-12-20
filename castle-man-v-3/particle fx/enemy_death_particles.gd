@@ -7,6 +7,9 @@ func _ready() -> void:
 	super()
 	connect("done_emitting", _done_emitting)
 	var frames
+	
+	position = player.sprite.position
+	
 	if player.sprite is AnimatedSprite2D:
 		frames = player.sprite.sprite_frames
 	elif player.sprite is Sprite2D:

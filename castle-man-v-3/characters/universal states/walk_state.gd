@@ -1,6 +1,6 @@
 extends State
 
-func enter(_prev_state: String) -> void:
+func enter(_prev_state: String, _v) -> void:
 	if actor.has_gravity: actor.anim.play("walk")
 
 func update(delta: float) -> void:
@@ -46,6 +46,3 @@ func update_sfx(delta):
 		sfx_timer -= delta
 		if sfx_timer <= 0:
 			playing_sfx = false
-
-func exit() -> void:
-	pass
