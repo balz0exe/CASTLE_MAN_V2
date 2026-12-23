@@ -37,12 +37,11 @@ shape = SubResource("RectangleShape2D_km1ak")
 
 [node name="MushroomBrute" parent="." unique_id=888811650 instance=ExtResource("6_7n876")]
 position = Vector2(1152, 256)
-coins = null
 
 [node name="MushroomJumper" parent="." unique_id=798811327 instance=ExtResource("7_h8twr")]
 position = Vector2(1248, 256)
-coins = null
+coins = 3
 
 [node name="MushroomJumper2" parent="." unique_id=1692416516 instance=ExtResource("7_h8twr")]
 position = Vector2(1048, 256)
-coins = null
+coins = 3

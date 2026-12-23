@@ -36,7 +36,6 @@ signal hit(from)
 signal take_damage(damage, knockback, from)
 
 func _ready() -> void:
-	max_health = health
 	
 	if !is_in_group("player"):
 		ranged_weapon_ammo = INF

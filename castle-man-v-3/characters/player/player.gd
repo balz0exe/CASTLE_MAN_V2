@@ -18,8 +18,9 @@ var invincible_timer: float = 0.0
 @onready var interaction_bubble: Area2D = $InteractionBubble
 
 func _ready() -> void:
-	super()
+	max_health = health
 	enter_room()
+	super()
 
 func enter_room():
 	if Global.room_spawn:
