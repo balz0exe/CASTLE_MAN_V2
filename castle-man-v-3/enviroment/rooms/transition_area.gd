@@ -12,7 +12,8 @@ var player_stats: Dictionary[StringName, Variant] = {
 	"direction": null,
 	"offset": null,
 	"ranged weapon": null,
-	"ammo": null
+	"ammo": null,
+	"t area size": null
 }
 
 @export var transition_name: String = ""
@@ -68,7 +69,15 @@ func _on_body_entered(body: Node2D) -> void:
 		push_warning("No TransitionMap found for ID: " + id)
 		return
 	 
-	player_stats["offset"] = get_child(0).global_position - Global.get_player().global_position
+	var target_scene : Node = target["room"].instantiate()
+	var target_t_area: TransitionArea
+	
+	for n in target_scene.get_children():
+		if n is TransitionArea:
+			if n.id == target["id"]:
+				target_t_area = n
+	
+	player_stats["offset"] = (target_t_area.get_child(0).shape.size/get_child(0).shape.size)*(get_child(0).global_position - Global.get_player().global_position)
 	player_stats["velocity"] = Global.get_player().velocity
 	player_stats["health"] = Global.get_player().health
 	player_stats["state"] = Global.get_player().current_state_name

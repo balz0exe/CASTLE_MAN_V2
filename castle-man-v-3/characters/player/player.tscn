@@ -1821,21 +1821,20 @@ collision_layer = 32
 script = ExtResource("1_eus45")
 combo_cooldown = 0.2
 monitor = true
-health = inf
 speed = 120.0
 acceleration = 20.0
 jump_strength = 120.0
-roll_strength = 35.0
+roll_strength = 1.0
 c = SubResource("Resource_8ldol")
 metadata/_custom_type_script = "uid://c6mvu18apmphf"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=448238159]
-offset_left = -17.0
-offset_top = -35.0
+visible = false
+offset_left = -47.0
+offset_top = -62.0
 offset_right = 32.0
 offset_bottom = -22.0
 theme_override_font_sizes/normal_font_size = 11
-text = "hp: 40"
 scroll_active = false
 
 [node name="SoftCollision" type="Area2D" parent="." unique_id=966207931]

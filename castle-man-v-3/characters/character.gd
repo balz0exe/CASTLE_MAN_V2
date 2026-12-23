@@ -7,11 +7,11 @@ signal state_changed
 @export var monitor: bool = false
 
 @export var health: float = 100
+var max_health: float
 @export var speed: float = 100
 @export var acceleration: float = 10
 @export var jump_strength: float = 100
 @export var roll_strength: float = 50
-@export var damage_mod: float = 1.0
 @export var weapon: Weapon
 @export var ranged_weapon: Weapon
 var ranged_weapon_ammo: float = 0
@@ -36,6 +36,8 @@ signal hit(from)
 signal take_damage(damage, knockback, from)
 
 func _ready() -> void:
+	max_health = health
+	
 	if !is_in_group("player"):
 		ranged_weapon_ammo = INF
 	
@@ -155,21 +157,25 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 
 @onready var original_hitbox_pos = hit_box.position
 
-var ranged_weapon_sprite : Sprite2D
-var weapon_sprite : Sprite2D
+var ranged_weapon_node : Variant
+var weapon_node : Variant
 
 func equip_weapon(_weapon: Weapon):
 	
 	var new_weapon = _weapon
 	
 	var w
-	w = Sprite2D.new()
+	
+	if new_weapon.type == "Sprite": w = Sprite2D.new()
+	elif new_weapon.type == "Scene":
+		w = new_weapon.scene.instantiate()
+	
 	if new_weapon.ranged:
 		
 		weapon_hand.add_child(w)
 		ranged_weapon = new_weapon
 		
-		ranged_weapon_sprite = w
+		ranged_weapon_node = w
 		if is_in_group("player"):
 			print("global ammo: ",str(Global.player_stats["ammo"]))
 			if Global.player_stats["ammo"] != 0:
@@ -187,24 +193,25 @@ func equip_weapon(_weapon: Weapon):
 		weapon_hand.add_child(w)
 		weapon = new_weapon
 		
-		weapon_sprite = w
+		weapon_node = w
 	
-	w.texture = new_weapon.sprite
-	w.position = new_weapon.sprite_offset
+	if new_weapon.type == "Sprite":
+		w.texture = new_weapon.sprite
+		w.hframes = new_weapon.h_frames
+		w.vframes = new_weapon.v_frames
+	w.position = new_weapon.offset
 	w.scale = new_weapon.scale
 	w.modulate = new_weapon.modulate
-	w.hframes = new_weapon.h_frames
-	w.vframes = new_weapon.v_frames
 	
 func unequip_weapon():
 	weapon = null
-	if weapon_sprite != null:
-		weapon_sprite.queue_free()
+	if weapon_node != null:
+		weapon_node.queue_free()
 
 func unequip_ranged():
 	ranged_weapon = null
-	if ranged_weapon_sprite != null:
-		ranged_weapon_sprite.queue_free()
+	if ranged_weapon_node != null:
+		ranged_weapon_node.queue_free()
 
 	
 func on_hit(from):

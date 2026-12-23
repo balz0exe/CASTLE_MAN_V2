@@ -1,12 +1,13 @@
 #advanced_enemy.gd
+@tool
 extends Enemy
 class_name AdvancedEnemy
 
 @export var prefer_distance: bool = false
 @export var do_nothing_weight: float = 1
 @export_range(0, 1) var aggressivness: float = 0.5
-@export var action_cooldown: float = 0.3
-var action_cooldown_timer: float = 0.0
+@export var utility_cooldown: float = 0.3
+var utility_cooldown_timer: float = 0.0
 
 @export var return_state: StringName = &"IdleState"
 
@@ -29,20 +30,22 @@ func _ready() -> void:
 @export var wait_time: float = 0.5
 var wait_timer: float = 0.0
 var was_busy: bool = false
+var was_attacking: bool = false
 
 func think(delta: float) -> void:
-	if action_cooldown_timer > 0:
-		action_cooldown_timer -= delta
-	if player == null:
-		if patrol: _patrol(delta)
-		else: c.move_dir = 0
-		return
+	if utility_cooldown_timer > 0:
+		utility_cooldown_timer -= delta
 	if cooldown_timer > 0:
 		cooldown_timer -= delta
 	dis_to_target_x = abs(player.global_position.x - global_position.x)
 	dis_to_target_y = abs(player.global_position.y - global_position.y)
 	
 	var busy: bool = current_state.type == "attack" or current_state.type == "utility"
+	var attacking: bool = current_state.type == "attack"
+	
+	if was_attacking and not attacking:
+		cooldown_timer = attack_cooldown
+	was_attacking = attacking
 	if was_busy and not busy:
 		wait_timer = wait_time
 	was_busy = busy
@@ -68,10 +71,9 @@ func think(delta: float) -> void:
 					c.move_dir = 0
 					face_towards(player)
 					change_state(attack)
-					set_deferred("cooldown_timer", attack_cooldown)
-					action_cooldown_timer = action_cooldown
+					utility_cooldown_timer = utility_cooldown
 					acted = true
-			if not acted and action_cooldown_timer <= 0:
+			if not acted and utility_cooldown_timer <= 0:
 				var utility := choose_state(utility_states, do_nothing_weight)
 				if utility != "":
 					var st: State = utility_states[utility]
@@ -80,13 +82,17 @@ func think(delta: float) -> void:
 					c.move_dir = 0
 					change_state(utility)
 					acted = true
-				action_cooldown_timer = action_cooldown
+				utility_cooldown_timer = utility_cooldown
 		# movement: only walk while no attack is in reach
 		if not busy and not acted:
 			if in_reach(attack_states) or wait_timer > 0:
 				c.move_dir = 0
 			else:
 				c.move_towards_x(player.global_position.x)
+	
+	if player == null:
+		if patrol: _patrol(delta)
+		else: c.move_dir = 0
 
 func evaluate_aggressivness() -> bool:
 	var e = randf_range(0, 1) < aggressivness

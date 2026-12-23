@@ -10,15 +10,15 @@ func can_enter(_prev_state: String) -> bool:
 
 var windup_done: = false
 var weapon: Weapon
-var sprite: Sprite2D
+var node: Variant
 
 var original_speedscale
 
 func enter(_prev_state: String, v) -> void:
 	
 	weapon = actor.ranged_weapon
-	sprite = actor.ranged_weapon_sprite
-	actor.ranged_weapon_sprite.visible = true
+	node = actor.ranged_weapon_node
+	actor.ranged_weapon_node.visible = true
 	original_speedscale = actor.anim.speed_scale
 	
 	windup_done = false
@@ -55,25 +55,29 @@ func fire():
 	actor.anim.play("throw")
 	Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
 	if weapon.animate:
-		sprite.frame = 0
+		node.frame = 0
 	
 	await actor.anim.animation_finished
+	
+	var p: Variant
+	
 	if weapon.projectile != null:
-		var p = load(weapon.projectile.resource_path)
+		p = load(weapon.projectile.resource_path)
 		p = p.instantiate()
 		p.global_position = actor.weapon_hand.global_position
+		p.from = actor
 	else:
-		var p = BasicProjectile.new()
+		p = BasicProjectile.new()
 		p.from = actor
 		p.from_weapon = weapon
 		
-		Global.get_room().add_child(p)
 	
+	Global.get_room().add_child(p)
 	actor.change_state("IdleState")
 
 func animate(speed: float, v):
 	for frame in weapon.animation:
-		sprite.frame = frame
+		node.frame = frame
 		await Global.wait_for_seconds(speed)
 		if v != actor.state_version:
 			break

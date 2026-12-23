@@ -1,7 +1,8 @@
 extends State
 
+@export var strength = 100
+
 func enter(_prev_state: String, v) -> void:
-	if sfx != null: Global.play_sfx(sfx, Global.sfx_volume, actor)
 	actor.face_towards(Global.get_player())
 	bounced = false
 	actor.velocity.x = 0
@@ -9,6 +10,7 @@ func enter(_prev_state: String, v) -> void:
 	else: actor.anim.play("attack")
 	actor.velocity.x = actor.direction*30
 	await actor.anim.animation_finished
+	if sfx != null: Global.play_sfx(sfx, Global.sfx_volume, actor)
 	if v != actor.state_version:
 		return
 	actor.change_state("IdleState")
@@ -20,5 +22,5 @@ func update(_delta: float) -> void:
 	if actor.anim.get_current_animation_position() >= 0.3 and !bounced:
 		bounced = true
 		Global.animate_bouncing(actor.sprite)
-		actor.velocity.x = actor.direction*100
+		actor.velocity.x = actor.direction*strength
 		

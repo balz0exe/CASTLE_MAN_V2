@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d2ypdg7s1iuwo"]
+
+[ext_resource type="Script" uid="uid://bgdxhr3gven77" path="res://items/weapons/spores/spore.gd" id="1_vop2q"]
+[ext_resource type="Script" uid="uid://c3vu38mq5h826" path="res://characters/soft_collision_bubble.gd" id="2_0i4e8"]
+[ext_resource type="Script" uid="uid://bc1wpdip0e30s" path="res://characters/hurt_box.gd" id="3_8kakj"]
+[ext_resource type="Texture2D" uid="uid://ds64qpwye6l62" path="res://sprites/spore.png" id="4_gpqf4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j0rrh"]
+size = Vector2(6, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q8ufy"]
+radius = 3.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afdhx"]
+size = Vector2(6, 6)
+
+[node name="Spores" type="CharacterBody2D" unique_id=1356792610 groups=["enemies"]]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_vop2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1126230910]
+shape = SubResource("RectangleShape2D_j0rrh")
+
+[node name="SoftCollision" type="Area2D" parent="." unique_id=602871575]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("2_0i4e8")
+metadata/_custom_type_script = "uid://c3vu38mq5h826"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoftCollision" unique_id=342158184]
+shape = SubResource("CircleShape2D_q8ufy")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=777486592]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_8kakj")
+metadata/_custom_type_script = "uid://bc1wpdip0e30s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1648868956]
+shape = SubResource("RectangleShape2D_afdhx")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=380548239]
+texture = ExtResource("4_gpqf4")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Sprite2D" unique_id=1512892927]
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+color = Color(0.5127661, 0.7048224, 0, 1)

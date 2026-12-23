@@ -14,7 +14,7 @@ var COLOR: Color = Color(0.608, 0.0, 0.263, 0.149)
 # Maintains a pool of reusable AudioStreamPlayer2D nodes to avoid constant allocation.
 # This improves performance for games with lots of sound effects.
 var sfx_pool: Array[AudioStreamPlayer2D] = []
-var sfx_volume: int = -24  # Default volume in dB
+var sfx_volume: int = -12  # Default volume in dB
 
 # =========================================
 # MUSIC SYSTEM
@@ -82,6 +82,7 @@ func inv_physics_process(_delta: float) -> void:
 			show_inv = true
 		
 	if show_inv:
+		world_map.visible = true
 		player.c.move_dir = 0
 		for i in inv_pages:
 			i.visible = true
@@ -89,6 +90,7 @@ func inv_physics_process(_delta: float) -> void:
 		for i in inv_pages:
 			i.update_selection()
 	else:
+		world_map.visible = false
 		for i in inv_pages:
 			i.visible = false
 		player.c.override = false
@@ -104,11 +106,15 @@ func inv_physics_process(_delta: float) -> void:
 				selected_page -= 1
 				inv_pages[selected_page].is_selected_page = true
 				inv_pages[selected_page+1].is_selected_page = false
-		if Input.is_action_just_pressed("ui_up") and can_change_inv:
+		if Input.is_action_just_pressed("ui_up"):
+			if inv_pages[selected_page].name == "RangedInv" and !can_change_inv:
+				return
 			if inv_pages[selected_page].selected > 0:
 				inv_pages[selected_page].selected -= 1
 				inv_pages[selected_page].update_selection()
-		if Input.is_action_just_pressed("ui_down") and can_change_inv:
+		if Input.is_action_just_pressed("ui_down"):
+			if inv_pages[selected_page].name == "RangedInv" and !can_change_inv:
+				return
 			if inv_pages[selected_page].selected < inv_pages[selected_page].slots.size() - 1:
 				inv_pages[selected_page].selected += 1
 				inv_pages[selected_page].update_selection()
@@ -133,7 +139,8 @@ var player_stats: Dictionary[StringName, Variant] = {
 	"direction": null,
 	"offset": null,
 	"ranged weapon": null,
-	"ammo": 0
+	"ammo": 0,
+	"t area size": null
 }
 
 var target_transition_id: String = ""
@@ -190,6 +197,19 @@ func wait_for_seconds(seconds: float) -> Signal:
 
 var dead_enemies: Array[String]
 var interacted_objects: Array[String]
+
+# =========================================
+# COINS SYSTEM
+# =========================================
+
+func drop_coins(coins, from):
+	for c in coins+randi_range(-1, 2):
+		var coin = load("uid://ceqv323sh64ra")
+		coin = coin.instantiate()
+		coin.velocity = Vector2(randf_range(-1, 1), randf_range(-0.3, -0.6))
+		coin.global_position = from.global_position
+		coin.global_position.y -= 5
+		get_room().add_child(coin)
 
 # =========================================
 # PAUSE/HIT PAUSE SYSTEM

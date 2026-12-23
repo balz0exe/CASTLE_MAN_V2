@@ -9,9 +9,9 @@
 [ext_resource type="Script" uid="uid://c3a1ih112v4hn" path="res://characters/universal states/idle_state.gd" id="8_q3n44"]
 [ext_resource type="Script" uid="uid://74p213wo33s4" path="res://characters/universal states/walk_state.gd" id="9_cnbu3"]
 [ext_resource type="Script" uid="uid://40150sp14lpf" path="res://characters/universal states/hurt_state.gd" id="11_m44ce"]
-[ext_resource type="Script" uid="uid://b7cw01qahfoe1" path="res://characters/basic enemy/flying_enemy_attack.gd" id="11_uqt6s"]
+[ext_resource type="Script" uid="uid://b7cw01qahfoe1" path="res://characters/universal states/flying_enemy_attack.gd" id="11_uqt6s"]
 [ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="12_5t4fb"]
-[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/basic enemy/enemy_die_state.gd" id="13_ys628"]
+[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/universal states/enemy_die_state.gd" id="13_ys628"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_km1ak"]
 size = Vector2(10, 5)
@@ -433,11 +433,11 @@ _data = {
 collision_layer = 8
 script = ExtResource("1_ekarn")
 flyer = true
-patrol = false
-attack_cooldown = 2.0
+vertical_patrol = true
+attack_cooldown = 0.1
+monitor = true
 health = 10.0
 speed = 80.0
-damage_mod = 0.5
 metadata/_custom_type_script = "uid://3vjt4yvwl72t"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=135907347]
@@ -496,9 +496,10 @@ disabled = true
 debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="WallCast" type="RayCast2D" parent="Pivot" unique_id=979504095]
-target_position = Vector2(15, 0)
+target_position = Vector2(19, 0)
 
 [node name="LedgeCast" type="RayCast2D" parent="Pivot" unique_id=1352594594]
+visible = false
 position = Vector2(10, 0)
 target_position = Vector2(20, 15)
 
@@ -522,6 +523,7 @@ script = ExtResource("12_5t4fb")
 
 [node name="AttackState" type="Node" parent="." unique_id=1805124772]
 script = ExtResource("11_uqt6s")
+ai_cooldown = 0.3
 
 [node name="DieState" type="Node" parent="." unique_id=1502726341]
 script = ExtResource("13_ys628")

@@ -7,7 +7,6 @@ var wound_up: bool = false
 @export var time: float = 1.0
 
 func enter(_prev_state: String, v) -> void:
-	actor.velocity.x = 0
 	charged = false
 	wound_up = false
 	actor.face_towards(Global.get_player())
@@ -24,7 +23,12 @@ func enter(_prev_state: String, v) -> void:
 	charged = true
 
 func update(_delta: float) -> void:
+	if !actor.ledge_cast.is_colliding() or actor.wall_cast.is_colliding():
+		actor.change_state("IdleState")
+	
 	if charged:
 		actor.change_state("IdleState")
 	elif wound_up:
 		actor.velocity.x = move_toward(actor.velocity.x, actor.speed*4*actor.direction, actor.acceleration)
+	else:
+		actor.velocity.x = 0

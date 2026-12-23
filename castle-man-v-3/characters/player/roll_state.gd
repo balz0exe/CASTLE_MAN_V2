@@ -4,7 +4,7 @@ var timer := 0.0
 @export var roll_time := 0.3
 var original_move_dir : float
 
-@export var roll_iframes: float = 0.1
+@export var roll_iframes: float = 0.01
 
 func enter(_prev_state: String, v) -> void:
 	if not v <= 1:

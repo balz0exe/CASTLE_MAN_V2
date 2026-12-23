@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cy0xoi7weps6r"]
 
-[ext_resource type="Script" uid="uid://i3uvqmj31t2u" path="res://particle fx/enemy_death_particles.gd" id="1_vmf5f"]
+[ext_resource type="Script" uid="uid://i3uvqmj31t2u" path="res://particle fx/enemy_death_particles/enemy_death_particles.gd" id="1_vmf5f"]
 
 [node name="CPUParticles2D" type="CPUParticles2D" unique_id=2105818994]
 emitting = false

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cn8ijrvm5iovv"]
 
-[ext_resource type="Script" uid="uid://dwce5yihu4t0h" path="res://characters/basic enemy/mushroom.gd" id="1_gctw6"]
+[ext_resource type="Script" uid="uid://dwce5yihu4t0h" path="res://characters/basic enemy/mushroom/mushroom.gd" id="1_gctw6"]
 [ext_resource type="Script" uid="uid://8t0fmr1twdkt" path="res://characters/controllers/actor_contoller.gd" id="2_1e4ju"]
 [ext_resource type="Script" uid="uid://c3vu38mq5h826" path="res://characters/soft_collision_bubble.gd" id="3_5ev2f"]
 [ext_resource type="Script" uid="uid://bc1wpdip0e30s" path="res://characters/hurt_box.gd" id="4_8jv38"]
@@ -13,8 +13,8 @@
 [ext_resource type="Script" uid="uid://qgu74txr34br" path="res://characters/universal states/jump_state.gd" id="10_chayg"]
 [ext_resource type="Script" uid="uid://40150sp14lpf" path="res://characters/universal states/hurt_state.gd" id="11_db622"]
 [ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="12_5g84f"]
-[ext_resource type="Script" uid="uid://dit3aks47jsaa" path="res://characters/basic enemy/basic_enemy_attack.gd" id="14_5ev2f"]
-[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/basic enemy/enemy_die_state.gd" id="15_8jv38"]
+[ext_resource type="Script" uid="uid://dit3aks47jsaa" path="res://characters/universal states/basic_enemy_attack.gd" id="14_5ev2f"]
+[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/universal states/enemy_die_state.gd" id="15_8jv38"]
 
 [sub_resource type="Resource" id="Resource_5ev2f"]
 script = ExtResource("2_1e4ju")
@@ -208,7 +208,7 @@ animations = [{
 radius = 6.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omodg"]
-size = Vector2(14, 2)
+size = Vector2(20, 4)
 
 [sub_resource type="Animation" id="Animation_onrkg"]
 length = 0.001
@@ -583,6 +583,7 @@ _data = {
 [node name="Mushroom" type="CharacterBody2D" unique_id=911430941 groups=["enemies"]]
 collision_layer = 8
 script = ExtResource("1_gctw6")
+coins = null
 health = 20.0
 speed = 40.0
 c = SubResource("Resource_5ev2f")
@@ -660,7 +661,7 @@ script = ExtResource("8_5ev2f")
 metadata/_custom_type_script = "uid://dqpyg2nvi57p0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/HeadArea" unique_id=1055247002]
-position = Vector2(-2, 0)
+position = Vector2(-1, 1)
 shape = SubResource("RectangleShape2D_omodg")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1873236224]

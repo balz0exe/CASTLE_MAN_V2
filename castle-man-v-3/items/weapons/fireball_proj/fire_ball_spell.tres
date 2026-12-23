@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://c1f3gmfx11r0u"]
+
+[ext_resource type="PackedScene" uid="uid://ddrb2y7tjmnc2" path="res://items/weapons/fireball_proj/fireball_proj.tscn" id="1_15rgg"]
+[ext_resource type="PackedScene" uid="uid://dup057doq5h71" path="res://particle fx/fire_ball/fire_ball.tscn" id="2_51kbb"]
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="3_sdkcv"]
+[ext_resource type="Texture2D" uid="uid://df6204wgsk8bs" path="res://sprites/fireball_scroll.png" id="4_gcq6v"]
+
+[resource]
+script = ExtResource("3_sdkcv")
+name = "fireball"
+type = "Scene"
+sprite = ExtResource("4_gcq6v")
+scene = ExtResource("2_51kbb")
+ranged = true
+projectile = ExtResource("1_15rgg")
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"

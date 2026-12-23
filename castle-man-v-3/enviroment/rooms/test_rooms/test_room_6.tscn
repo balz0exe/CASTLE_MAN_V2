@@ -1,0 +1,64 @@
+[gd_scene format=4 uid="uid://c8tvbme2sobjc"]
+
+[ext_resource type="Script" uid="uid://6wnyr4pyror0" path="res://enviroment/rooms/room.gd" id="1_j837d"]
+[ext_resource type="PackedScene" uid="uid://bswdxni43x41j" path="res://enviroment/tilesets/tileset.tscn" id="2_b074k"]
+[ext_resource type="PackedScene" uid="uid://7pyo16wmbvah" path="res://enviroment/tilesets/enviromental_tileset.tscn" id="3_jg43u"]
+[ext_resource type="PackedScene" uid="uid://s82s3vunnbxm" path="res://characters/player/player.tscn" id="4_71i10"]
+[ext_resource type="Script" uid="uid://dc47f1asllu6b" path="res://enviroment/rooms/transition_area.gd" id="5_dulrx"]
+[ext_resource type="PackedScene" uid="uid://cn8ijrvm5iovv" path="res://characters/basic enemy/mushroom/mushroom.tscn" id="6_jvd1b"]
+[ext_resource type="PackedScene" uid="uid://r8kjut38nrk1" path="res://items/player interactions/chest/chest.tscn" id="7_jg43u"]
+[ext_resource type="Resource" uid="uid://cuu858do7vrrk" path="res://items/weapons/spear.tres" id="8_71i10"]
+[ext_resource type="PackedScene" uid="uid://cx7l5kq7qgjmn" path="res://characters/advanced enemy/spore_spitter.tscn" id="9_71i10"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m3y10"]
+size = Vector2(192, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omodg"]
+size = Vector2(12, 96)
+
+[node name="TestRoom2" type="Node2D" unique_id=545420267]
+script = ExtResource("1_j837d")
+metadata/_custom_type_script = "uid://6wnyr4pyror0"
+
+[node name="Map" parent="." unique_id=604341355 instance=ExtResource("2_b074k")]
+tile_map_data = PackedByteArray("AAAPAAQAAAABAAEAAAAQAAQAAAABAAEAAAARAAQAAAABAAEAAAAJAAIAAAABAAEAAAAKAAIAAAABAAEAAAALAAIAAAABAAEAAAAMAAIAAAABAAEAAAANAAIAAAABAAEAAAAOAAIAAAABAAEAAAAPAAIAAAABAAEAAAAQAAIAAAABAAEAAAARAAIAAAABAAEAAAARAAMAAAABAAEAAAAQAAMAAAABAAEAAAAPAAMAAAABAAEAAAAOAAMAAAABAAEAAAANAAMAAAABAAEAAAAMAAMAAAABAAEAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAABAAEAAAAPAAkAAAABAAEAAAAQAAkAAAABAAEAAAARAAkAAAABAAEAAAAWAAkAAAABAAEAAAAVAAkAAAABAAEAAAASAAUAAAABAAEAAAATAAUAAAABAAEAAAAUAAQAAAABAAEAAAAVAAQAAAABAAEAAAAWAAQAAAABAAEAAAASAAQAAAABAAEAAAATAAQAAAABAAEAAAASAAMAAAABAAEAAAATAAMAAAABAAEAAAAUAAMAAAABAAEAAAAVAAMAAAABAAEAAAAWAAMAAAABAAEAAAAWAAIAAAABAAEAAAAVAAIAAAABAAEAAAAUAAIAAAABAAEAAAATAAIAAAABAAEAAAASAAIAAAABAAEAAAARAAUAAAABAAEAAAAUAAUAAAABAAEAAAACAAMAAAABAAEAAAABAAMAAAABAAEAAAABAAIAAAABAAEAAAACAAIAAAABAAEAAAACAAQAAAABAAEAAAABAAQAAAABAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAACAAUAAAABAAEAAAACAAYAAAABAAEAAAABAAsAAAABAAEAAAACAAsAAAABAAEAAAADAAoAAAAAAAAAAAADAAsAAAABAAEAAAAEAAoAAAAAAAAAAAAEAAsAAAABAAEAAAAFAAoAAAAAAAAAAAAFAAsAAAABAAEAAAAGAAoAAAAAAAAAAAAGAAsAAAABAAEAAAAHAAoAAAAAAAAAAAAHAAsAAAABAAEAAAAIAAoAAAAAAAAAAAAIAAsAAAABAAEAAAAJAAoAAAAAAAAAAAAJAAsAAAABAAEAAAAKAAoAAAABAAEAAAAKAAsAAAABAAEAAAALAAoAAAABAAEAAAALAAsAAAABAAEAAAAMAAoAAAABAAEAAAAMAAsAAAABAAEAAAANAAoAAAABAAEAAAANAAsAAAABAAEAAAAOAAoAAAABAAEAAAAOAAsAAAABAAEAAAAPAAoAAAABAAEAAAAPAAsAAAABAAEAAAAQAAoAAAABAAEAAAAQAAsAAAABAAEAAAARAAoAAAABAAEAAAARAAsAAAABAAEAAAASAAoAAAABAAEAAAASAAsAAAABAAEAAAATAAoAAAABAAEAAAATAAsAAAABAAEAAAAUAAoAAAABAAEAAAAUAAsAAAABAAEAAAAVAAoAAAABAAEAAAAVAAsAAAABAAEAAAAWAAoAAAABAAEAAAAWAAsAAAABAAEAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAUAAkAAAAAAAAAAAAVAAgAAAABAAEAAAAWAAgAAAABAAEAAAABAAwAAAABAAEAAAACAAwAAAABAAEAAAADAAwAAAABAAEAAAAEAAwAAAABAAEAAAAFAAwAAAABAAEAAAAGAAwAAAABAAEAAAAHAAwAAAABAAEAAAAIAAwAAAABAAEAAAAJAAwAAAABAAEAAAAKAAwAAAABAAEAAAALAAwAAAABAAEAAAAMAAwAAAABAAEAAAANAAwAAAABAAEAAAAOAAwAAAABAAEAAAAPAAwAAAABAAEAAAAQAAwAAAABAAEAAAARAAwAAAABAAEAAAASAAwAAAABAAEAAAATAAwAAAABAAEAAAAUAAwAAAABAAEAAAAVAAwAAAABAAEAAAAWAAwAAAABAAEAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAAWAAcAAAABAAEAAAAVAAcAAAABAAEAAAAVAAYAAAABAAEAAAAWAAYAAAABAAEAAAAVAAUAAAABAAEAAAAWAAUAAAABAAEAAAA=")
+
+[node name="EnviromentalLayer" parent="." unique_id=264139442 instance=ExtResource("3_jg43u")]
+
+[node name="Player" parent="." unique_id=1793719213 instance=ExtResource("4_71i10")]
+position = Vector2(-24, 0)
+
+[node name="TransitionArea" type="Area2D" parent="." unique_id=969737218]
+script = ExtResource("5_dulrx")
+spawn_dir = Vector2(0, 1)
+transition_name = "top"
+id = "583732370449194604"
+metadata/_custom_type_script = "uid://dc47f1asllu6b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=107895006]
+position = Vector2(192, 68)
+shape = SubResource("RectangleShape2D_m3y10")
+
+[node name="TransitionArea2" type="Area2D" parent="." unique_id=670570291]
+position = Vector2(-128, 216)
+script = ExtResource("5_dulrx")
+spawn_dir = Vector2(1, 0)
+transition_name = "left"
+id = "1197713297683033617"
+metadata/_custom_type_script = "uid://dc47f1asllu6b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea2" unique_id=143799327]
+position = Vector2(160, 56)
+shape = SubResource("RectangleShape2D_omodg")
+
+[node name="Mushroom" parent="." unique_id=911430941 instance=ExtResource("6_jvd1b")]
+position = Vector2(384, 288)
+coins = 3
+
+[node name="Chest" parent="." unique_id=2053270395 instance=ExtResource("7_jg43u")]
+position = Vector2(624, 288)
+contents = ExtResource("8_71i10")
+
+[node name="SporeSpitter" parent="." unique_id=798811327 instance=ExtResource("9_71i10")]
+position = Vector2(216, 312)
+coins = 3

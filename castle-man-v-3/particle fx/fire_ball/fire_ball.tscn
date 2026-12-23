@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dup057doq5h71"]
+
+[ext_resource type="Texture2D" uid="uid://bu0bdov83ijd6" path="res://particle fx/particle_images/fire_02.png" id="1_31tkh"]
+[ext_resource type="Script" uid="uid://du0tp4b8i6y7a" path="res://particle fx/fire_ball/fire_ball.gd" id="2_s7uno"]
+
+[sub_resource type="Curve" id="Curve_afulk"]
+_data = [Vector2(0, 0.48578817), 0.0, 0.1585861, 0, 0, Vector2(0.596045, 0.068302), -1.47104, -1.47104, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_obotl"]
+offsets = PackedFloat32Array(0, 0.31862745, 0.9558824)
+colors = PackedColorArray(0.80686986, 0.8068699, 0.80686986, 1, 1, 1, 1, 1, 0.26153848, 0.26153848, 0.26153848, 1)
+
+[node name="fireball" type="CPUParticles2D" unique_id=122654187]
+emitting = false
+amount = 80
+texture = ExtResource("1_31tkh")
+lifetime = 0.5
+randomness = 1.0
+fixed_fps = 30
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 10.0
+linear_accel_max = 100.0
+radial_accel_max = 100.0
+damping_max = 24.306
+scale_amount_min = 0.01
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_afulk")
+color = Color(1, 0, 0, 1)
+color_initial_ramp = SubResource("Gradient_obotl")
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+script = ExtResource("2_s7uno")

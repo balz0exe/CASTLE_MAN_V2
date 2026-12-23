@@ -11,7 +11,7 @@ var data: Dictionary = {}
 @export var ai_weight: float = 1.0        # relative chance, 0 = never chosen
 @export var ai_min_range: float = 0.0     # only usable at least this far from the target
 @export var ai_max_range: float = 1000.0  # ...and no farther than this
-@export var ai_cooldown: float = 0.0      # seconds before this attack can be picked again
+@export var ai_cooldown: float = 3     # seconds before this attack can be picked again
 @export var sfx: AudioStreamWAV
 var ai_ready_at: int = 0
 

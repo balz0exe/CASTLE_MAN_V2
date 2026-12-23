@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ddrb2y7tjmnc2"]
+
+[ext_resource type="Script" uid="uid://cv1v456ecw1h6" path="res://items/weapons/fireball_proj/fireball_proj.gd" id="1_7fbll"]
+[ext_resource type="PackedScene" uid="uid://dup057doq5h71" path="res://particle fx/fire_ball/fire_ball.tscn" id="1_k0s8v"]
+[ext_resource type="Script" uid="uid://wk2i8vydd6gw" path="res://characters/hit_box.gd" id="2_h5njr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h5njr"]
+radius = 7.0
+
+[node name="FireballProj" type="Node2D" unique_id=1834769432]
+script = ExtResource("1_7fbll")
+
+[node name="ball2" parent="." unique_id=122654187 instance=ExtResource("1_k0s8v")]
+emitting = true
+
+[node name="HitBox" type="Area2D" parent="." unique_id=575465514]
+script = ExtResource("2_h5njr")
+start_active = true
+metadata/_custom_type_script = "uid://wk2i8vydd6gw"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=282871936]
+shape = SubResource("CircleShape2D_h5njr")

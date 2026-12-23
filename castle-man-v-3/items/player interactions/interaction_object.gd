@@ -6,6 +6,7 @@ class_name InteractionObject
 @export var one_time_use: bool = false
 
 func _ready() -> void:
+	
 	collision_mask = 32
 	collision_layer = 32
 	z_as_relative = false

@@ -5,6 +5,7 @@ extends InteractionObject
 func interaction_behavior():
 	Global.show_inv = true
 	Global.dead_enemies.clear()
+	Global.get_player().health = Global.get_player().max_health
 	if Global.get_player().ranged_weapon: Global.get_player().ranged_weapon_ammo = Global.get_player().ranged_weapon.ammo_count
 
 var show_label := false

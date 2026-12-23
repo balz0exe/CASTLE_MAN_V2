@@ -8,6 +8,7 @@ script = ExtResource("1_y7ed7")
 name = "throwing knives"
 sprite = ExtResource("1_wq07h")
 damage = 5.0
+knockback = -2.0
 ranged = true
 projectile_type = "Sprite"
 projectile_sprite = ExtResource("1_wq07h")

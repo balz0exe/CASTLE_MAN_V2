@@ -16,6 +16,8 @@ func update(slot_size: Vector2):
 	
 	if item is Weapon:
 		display.texture = item.sprite
+		display.modulate = item.modulate
+		display.scale = item.scale
 		display.hframes = item.h_frames
 		display.vframes = item.v_frames
 		display.scale = Vector2.ONE * 5

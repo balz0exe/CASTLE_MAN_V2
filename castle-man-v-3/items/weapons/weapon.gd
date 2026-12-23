@@ -6,8 +6,13 @@ class_name Weapon
 var id: int
 
 @export var name: String
+@export_enum("Scene","Sprite") var type = "Sprite":
+	set(value):
+		type = value
+		notify_property_list_changed()
 @export var sprite: Texture2D
-@export var sprite_offset: Vector2
+@export var scene: PackedScene
+@export var offset: Vector2
 @export var reach: int
 @export var combo: Array[int]
 @export var damage: float = 10
@@ -49,4 +54,6 @@ func _validate_property(property: Dictionary) -> void:
 	if property.name == "projectile" and projectile_type == "Sprite":
 		property.usage &= ~PROPERTY_USAGE_EDITOR
 	if property.name in ["projectile_sprite", "gravity_scale", "impulse", "projectile_hframes", "projectile_vframes", "projectile_frame"] and projectile_type == "Scene":
+		property.usage &= ~PROPERTY_USAGE_EDITOR
+	if property.name == "scene" and type == "Sprite":
 		property.usage &= ~PROPERTY_USAGE_EDITOR

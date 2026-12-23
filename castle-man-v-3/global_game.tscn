@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d27hjr5hytolh" path="res://menus/inventory/InvUI.tscn" id="4_574k1"]
 [ext_resource type="Resource" uid="uid://mhrnpfoxo72f" path="res://menus/inventory/ranged_inventory.tres" id="4_dj8xu"]
 [ext_resource type="Resource" uid="uid://3u7l3bi6xpjr" path="res://menus/inventory/weapons_inventory.tres" id="4_ukqxm"]
+[ext_resource type="Script" uid="uid://df1sva17g3xc2" path="res://health_ui.gd" id="7_5fmlh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m1a6x"]
 shader = ExtResource("2_m1a6x")
@@ -61,7 +62,7 @@ inv = ExtResource("4_dj8xu")
 rect_size = Vector2(200, 500)
 
 [node name="WorldMap" parent="CanvasLayer" unique_id=1606462116 instance=ExtResource("2_1hqhk")]
-position = Vector2(1360, 728)
+position = Vector2(1136, 512)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer" unique_id=1068883813]
 
@@ -72,8 +73,15 @@ offset_right = 1464.0
 offset_bottom = 1136.0
 theme_override_font_sizes/normal_font_size = 32
 text = "Controls:
-Move - arrow keys		Grab Rope - up arrow
-Jump - space bar		Open/Interact - x
+Move - WASD			Grab Rope - W
+Jump - space bar		Open/Interact - i
 Run - left shift				Inventory - tab
-Attack - x						Dodge - c
-Ranged Attack - z (hold then release)"
+Attack - i						Dodge - o
+Ranged Attack - p (hold then release)"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1868065985]
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 168.0
+offset_bottom = 80.0
+script = ExtResource("7_5fmlh")

@@ -18,8 +18,8 @@ var invincible_timer: float = 0.0
 @onready var interaction_bubble: Area2D = $InteractionBubble
 
 func _ready() -> void:
-	enter_room()
 	super()
+	enter_room()
 
 func enter_room():
 	if Global.room_spawn:
@@ -38,17 +38,19 @@ func enter_room():
 func on_take_damage(damage, knockback, from):
 	if invincible:
 		return
-	Global.spawn_particle_oneshot("res://particle fx/blood_particles.tscn", self)
+	Global.spawn_particle_oneshot("uid://bynlowytipfhn", self)
 	var dir_x = sign(global_position.x - from.global_position.x)
 	var kb = Vector2(dir_x * knockback * 50, -50*(knockback/2)) if current_state_name != "DieState" else Vector2(0, -1)
 	health -= damage
+	if health <= 0:
+		die()
 	change_state("HurtState", {
 		"kb": kb
 	})
-	give_iframes(0.2)
+	invincible = true
 
 func _physics_process(delta: float) -> void:
-	$RichTextLabel.text = "hp: "+str(health)
+	$RichTextLabel.text = "max_hp: "+str(max_health)
 	if is_on_floor():
 		coyote_timer = coyote_time
 	else:
@@ -67,10 +69,10 @@ func _physics_process(delta: float) -> void:
 		if roll_timer <= 0:
 			rolls = 2
 	if current_state_name == "ThrowState":
-		if weapon_sprite: weapon_sprite.visible = false
+		if weapon_node: weapon_node.visible = false
 	else:
-		if weapon_sprite: weapon_sprite.visible = true
-		if ranged_weapon_sprite: ranged_weapon_sprite.visible = false
+		if weapon_node: weapon_node.visible = true
+		if ranged_weapon_node: ranged_weapon_node.visible = false
 
 var blinking: bool = false
 

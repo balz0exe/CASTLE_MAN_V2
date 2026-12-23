@@ -12,9 +12,8 @@ func _ready() -> void:
 		set_collision_layer_value(3, true)
 
 func take_damage(damage: float, knockback: float, from: Node2D):
-	if owner.dead == true:
-		return
-	
+	#if owner.dead == true:
+		#return
 	if hurt_sfx != "":
 		Global.play_sfx(load(hurt_sfx), Global.sfx_volume, owner)
 	owner.emit_signal("take_damage", damage, knockback, from)

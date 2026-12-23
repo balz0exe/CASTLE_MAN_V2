@@ -9,7 +9,7 @@ func _ready() -> void:
 	connect("area_entered", _on_area_entered)
 
 func _on_area_entered(area):
-	if area.owner.is_in_group("player") and area.owner.velocity.y > 50:
+	if area.owner.is_in_group("player") and area.owner.velocity.y > 100:
 		#Global.play_sfx_pitched(load("uid://b212aqoqg8cv0"), 0, area.owner, 0.8)
 		if area.owner.c.down_held:
 			area.owner.velocity.y = -bounce_strength*150

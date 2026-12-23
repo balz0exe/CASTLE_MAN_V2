@@ -11,12 +11,12 @@
 [ext_resource type="Script" uid="uid://c3a1ih112v4hn" path="res://characters/universal states/idle_state.gd" id="8_56q5x"]
 [ext_resource type="Script" uid="uid://74p213wo33s4" path="res://characters/universal states/walk_state.gd" id="9_kag10"]
 [ext_resource type="Script" uid="uid://qgu74txr34br" path="res://characters/universal states/jump_state.gd" id="11_1wm4w"]
-[ext_resource type="Script" uid="uid://bah2jl2s5gfva" path="res://characters/advanced enemy/weapon_enemy_attack_state.gd" id="13_ojo5d"]
-[ext_resource type="Script" uid="uid://n4k7a238nxar" path="res://characters/advanced enemy/jump_attack.gd" id="14_qchew"]
+[ext_resource type="Script" uid="uid://bah2jl2s5gfva" path="res://characters/universal states/weapon_enemy_attack_state.gd" id="13_ojo5d"]
+[ext_resource type="Script" uid="uid://n4k7a238nxar" path="res://characters/jump_attack.gd" id="14_qchew"]
 [ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="15_qchew"]
-[ext_resource type="Script" uid="uid://dwkra8gds58tw" path="res://characters/advanced enemy/retreat_state.gd" id="16_8ldol"]
-[ext_resource type="Script" uid="uid://bkky236jxbwf3" path="res://characters/advanced enemy/backstep_state.gd" id="16_cyk60"]
-[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/basic enemy/enemy_die_state.gd" id="18_krpp7"]
+[ext_resource type="Script" uid="uid://dwkra8gds58tw" path="res://characters/universal states/retreat_state.gd" id="16_8ldol"]
+[ext_resource type="Script" uid="uid://bkky236jxbwf3" path="res://characters/universal states/backstep_state.gd" id="16_cyk60"]
+[ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/universal states/enemy_die_state.gd" id="18_krpp7"]
 
 [sub_resource type="Resource" id="Resource_5tgrl"]
 script = ExtResource("3_ojo5d")

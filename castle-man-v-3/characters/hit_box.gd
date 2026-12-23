@@ -6,7 +6,7 @@ class_name HitBox
 var damage: float = 10
 var knockback: float = 2
 var from: Node2D
-var start_active: bool = false
+@export var start_active: bool = false
 
 var hits: Array[Node2D]
 
@@ -22,9 +22,9 @@ func _ready() -> void:
 	else:
 		set_collision_mask_value(2, true)
 	
-
 func _on_area_entered(area):
 	var source: Node2D = from if from else owner
+	if from == null: from = owner
 
 	if ! area is HurtBox:
 		return
@@ -36,6 +36,8 @@ func _on_area_entered(area):
 		source.emit_signal("hit", area.owner)
 
 func activate():
+	print_stack()
+	print(get_path(), " activate() called")
 	hits.clear()
 	coll.set_deferred("disabled", false)
 

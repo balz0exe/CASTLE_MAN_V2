@@ -1,3 +1,4 @@
+@tool
 extends Enemy
 class_name BasicEnemy
 
@@ -67,15 +68,17 @@ func _patrol(_delta: float) -> void:
 			c.move_dir_y = 0
 			return
 		chasing = false
-		patrol_origin.x = global_position.x
+		patrol_origin = global_position
 	if flyer: c.move_dir_y = 0
 	wall_cast.force_raycast_update()
 	ledge_cast.force_raycast_update()
-	var offset = global_position.x - patrol_origin.x
-	var past_range = abs(offset) >= patrol_range and sign(offset) == patrol_dir
-	if (!flyer and (wall_cast.is_colliding() or !ledge_cast.is_colliding())) or past_range:
-		if patrol_dir != direction: return
+	var offset = global_position - patrol_origin
+	var past_range = abs(offset) >= Vector2.ONE*patrol_range and sign(offset) == Vector2.ONE*patrol_dir
+	if wall_cast.is_colliding() or (!flyer and !ledge_cast.is_colliding()) or past_range:
+		if patrol_dir != direction and !flyer: return
 		patrol_dir *= -1
-		c.move_dir = patrol_dir
+		if !vertical_patrol: c.move_dir = patrol_dir
+		else: c.move_dir_y = patrol_dir
 	else:
-		c.move_dir = patrol_dir
+		if !vertical_patrol: c.move_dir = patrol_dir
+		else: c.move_dir_y = patrol_dir

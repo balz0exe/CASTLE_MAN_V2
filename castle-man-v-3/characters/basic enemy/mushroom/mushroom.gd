@@ -1,3 +1,4 @@
+@tool
 extends BasicEnemy
 
 signal bounced_on

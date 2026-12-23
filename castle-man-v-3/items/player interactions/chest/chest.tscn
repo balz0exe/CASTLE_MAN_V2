@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r8kjut38nrk1"]
 
-[ext_resource type="Script" uid="uid://c25ka22sceukx" path="res://items/player interactions/chest.gd" id="1_iphn0"]
+[ext_resource type="Script" uid="uid://c25ka22sceukx" path="res://items/player interactions/chest/chest.gd" id="1_iphn0"]
 [ext_resource type="Texture2D" uid="uid://bvvsmsgncn6i1" path="res://sprites/chest.png" id="2_iphn0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uo52h"]
@@ -70,5 +70,5 @@ offset_left = -14.0
 offset_top = -46.0
 offset_right = 26.0
 offset_bottom = -6.0
-text = "[ x ]
+text = "[ i ]
 "

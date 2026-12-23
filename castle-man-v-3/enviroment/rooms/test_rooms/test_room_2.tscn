@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://7pyo16wmbvah" path="res://enviroment/tilesets/enviromental_tileset.tscn" id="2_6ggre"]
 [ext_resource type="Script" uid="uid://dc47f1asllu6b" path="res://enviroment/rooms/transition_area.gd" id="3_vmedh"]
 [ext_resource type="PackedScene" uid="uid://s82s3vunnbxm" path="res://characters/player/player.tscn" id="4_6ggre"]
-[ext_resource type="PackedScene" uid="uid://cn8ijrvm5iovv" path="res://characters/basic enemy/mushroom.tscn" id="6_m3y10"]
+[ext_resource type="PackedScene" uid="uid://cn8ijrvm5iovv" path="res://characters/basic enemy/mushroom/mushroom.tscn" id="6_m3y10"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m3y10"]
 size = Vector2(128, 8)
@@ -50,6 +50,4 @@ shape = SubResource("RectangleShape2D_omodg")
 
 [node name="Mushroom" parent="." unique_id=911430941 instance=ExtResource("6_m3y10")]
 position = Vector2(623, 285)
-
-[node name="Mushroom2" parent="." unique_id=1105139171 instance=ExtResource("6_m3y10")]
-position = Vector2(272, 157)
+coins = null
