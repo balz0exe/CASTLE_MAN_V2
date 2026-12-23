@@ -18,12 +18,12 @@ func _on_body_entered(body):
 	if body.is_in_group("enviroment"):
 		if velocity.y > 0.5:
 			velocity.y = - velocity.y/1.2
-			Global.play_sfx(load("uid://d1pvvrehfs2wh"), Global.sfx_volume, self)
+			Global.play_sfx(load("uid://d1pvvrehfs2wh"), Global.sfx_volume - 24, self)
 		else:
 			sleeping = true
 	
 	if body.is_in_group("player"):
-		Global.play_sfx(load("uid://cx6guvnla035p"), Global.sfx_volume, self)
+		Global.play_sfx(load("uid://cx6guvnla035p"), Global.sfx_volume - 24, self)
 		queue_free()
 
 var animating := false

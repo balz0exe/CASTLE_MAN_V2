@@ -23,7 +23,7 @@ func enter(_prev_state: String, v) -> void:
 	
 	windup_done = false
 	actor.anim.speed_scale = weapon.windup_speed
-	actor.anim.play("throw windup")
+	actor.anim.play(actor.ranged_weapon.windup_anim)
 	if weapon.animate:
 		animate(weapon.anim_speed, v)
 	await actor.anim.animation_finished

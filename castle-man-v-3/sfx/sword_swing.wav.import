@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/sword_swing.wav-714ee0386f750412b5b2e96e92b46
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -202,7 +202,7 @@ var interacted_objects: Array[String]
 # COINS SYSTEM
 # =========================================
 
-func drop_coins(coins, from):
+func drop_coins(coins: int, from):
 	for c in coins+randi_range(-1, 2):
 		var coin = load("uid://ceqv323sh64ra")
 		coin = coin.instantiate()

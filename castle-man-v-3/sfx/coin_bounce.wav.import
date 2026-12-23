@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/coin_bounce.wav-0c4f32cbc19420af9dca018e31e52
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/foot_steps_.wav-5ac6a841108b574eaf73d101de377
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

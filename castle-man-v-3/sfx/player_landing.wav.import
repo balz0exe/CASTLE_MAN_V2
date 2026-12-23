@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/player_landing.wav-46c3fcbb39e46c3b6b2618ef93
 [params]
 
 force/8_bit=false
-force/mono=false
+force/mono=true
 force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false

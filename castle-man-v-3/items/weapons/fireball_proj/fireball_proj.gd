@@ -12,13 +12,23 @@ func _ready() -> void:
 	hitbox.knockback = 8
 	hitbox.body_entered.connect(_on_body_entered)
 	hitbox.set_collision_mask_value(4, true)
+	hitbox.set_collision_mask_value(1, true)
+
+var last_seen := []
+
+func _process(_delta):
+	var now = hitbox.get_overlapping_bodies()
+	if now != last_seen:
+		last_seen = now
+		print("overlapping: ", now)
 
 func _physics_process(delta: float) -> void:
 	if !dead:
 		global_position.x += delta*direction*100
 
 func _on_body_entered(body):
-	if body.owner != from:
+	print("!!!")
+	if body != from or body.is_in_group("enviroment"):
 		await get_tree().process_frame
 		dead = true
 		ball.lifetime = 1

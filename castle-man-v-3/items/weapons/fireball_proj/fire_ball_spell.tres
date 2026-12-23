@@ -13,4 +13,5 @@ sprite = ExtResource("4_gcq6v")
 scene = ExtResource("2_51kbb")
 ranged = true
 projectile = ExtResource("1_15rgg")
+windup_anim = "spell windup"
 metadata/_custom_type_script = "uid://vq1cusq8ig5w"

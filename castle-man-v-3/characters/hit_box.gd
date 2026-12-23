@@ -13,7 +13,6 @@ var hits: Array[Node2D]
 func _ready() -> void:
 	connect("area_entered", _on_area_entered)
 	coll.disabled = not start_active
-	monitorable = false
 	collision_layer = 0
 	collision_mask = 0
 	var source: Node2D = from if from else owner

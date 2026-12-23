@@ -33,6 +33,7 @@ var id: int
 @export var gravity_scale := 0.4
 @export var ammo_count := 3
 @export var windup_speed : float = 1.0
+@export var windup_anim: String = "throw windup"
 @export var impulse: Vector2 = Vector2(100, -10)
 
 @export_category("texture porperties")

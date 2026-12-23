@@ -229,6 +229,18 @@ region = Rect2(448, 192, 64, 32)
 atlas = ExtResource("2_onrkg")
 region = Rect2(0, 224, 64, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_jepfe"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(128, 224, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iopkm"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(192, 224, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pagxt"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(256, 224, 64, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_6pj1p"]
 atlas = ExtResource("2_onrkg")
 region = Rect2(192, 96, 64, 32)
@@ -466,6 +478,20 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jepfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iopkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pagxt")
+}],
+"loop": 1,
+"name": &"spell windup",
 "speed": 5.0
 }, {
 "frames": [{
@@ -1613,6 +1639,58 @@ tracks/3/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_7b6hw"]
+resource_name = "spell windup"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"spell windup"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2.000002, 1), Vector2(2, -5), Vector2(1, -17)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
 [sub_resource type="Animation" id="Animation_jepfe"]
 resource_name = "throw"
 length = 0.1
@@ -1811,6 +1889,7 @@ _data = {
 &"roll": SubResource("Animation_u1c27"),
 &"run": SubResource("Animation_ke0a4"),
 &"run jump": SubResource("Animation_qk7w8"),
+&"spell windup": SubResource("Animation_7b6hw"),
 &"throw": SubResource("Animation_jepfe"),
 &"throw windup": SubResource("Animation_iopkm"),
 &"walk": SubResource("Animation_hqtel")
