@@ -12,7 +12,8 @@
 [ext_resource type="Script" uid="uid://74p213wo33s4" path="res://characters/universal states/walk_state.gd" id="9_kag10"]
 [ext_resource type="Script" uid="uid://qgu74txr34br" path="res://characters/universal states/jump_state.gd" id="11_1wm4w"]
 [ext_resource type="Script" uid="uid://bah2jl2s5gfva" path="res://characters/universal states/weapon_enemy_attack_state.gd" id="13_ojo5d"]
-[ext_resource type="Script" uid="uid://n4k7a238nxar" path="res://characters/jump_attack.gd" id="14_qchew"]
+[ext_resource type="Script" uid="uid://n4k7a238nxar" path="res://characters/universal states/jump_attack.gd" id="14_qchew"]
+[ext_resource type="Script" uid="uid://d4giteb4ckxhy" path="res://characters/advanced enemy/rangedweapon_enemy_state.gd" id="15_gpald"]
 [ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="15_qchew"]
 [ext_resource type="Script" uid="uid://dwkra8gds58tw" path="res://characters/universal states/retreat_state.gd" id="16_8ldol"]
 [ext_resource type="Script" uid="uid://bkky236jxbwf3" path="res://characters/universal states/backstep_state.gd" id="16_cyk60"]
@@ -97,6 +98,26 @@ region = Rect2(64, 32, 64, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_sdi72"]
 atlas = ExtResource("4_qoiy8")
 region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpald"]
+atlas = ExtResource("4_qoiy8")
+region = Rect2(192, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r7o62"]
+atlas = ExtResource("4_qoiy8")
+region = Rect2(64, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4m1p"]
+atlas = ExtResource("4_qoiy8")
+region = Rect2(0, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ok375"]
+atlas = ExtResource("4_qoiy8")
+region = Rect2(64, 96, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dqoa"]
+atlas = ExtResource("4_qoiy8")
+region = Rect2(128, 96, 64, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ca0qc"]
 atlas = ExtResource("4_qoiy8")
@@ -189,6 +210,20 @@ animations = [{
 "name": &"jump",
 "speed": 15.0
 }, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpald")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r7o62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i4m1p")
+}],
+"loop": 1,
+"name": &"ranged windup",
+"speed": 5.0
+}, {
 "frames": [],
 "loop": 0,
 "name": &"roll",
@@ -197,6 +232,17 @@ animations = [{
 "frames": [],
 "loop": 1,
 "name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ok375")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dqoa")
+}],
+"loop": 1,
+"name": &"throw",
 "speed": 5.0
 }, {
 "frames": [{
@@ -742,6 +788,58 @@ tracks/4/keys = {
 "values": [-0.9285151620609832, -1.3229595]
 }
 
+[sub_resource type="Animation" id="Animation_gpald"]
+resource_name = "ranged windup"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ranged windup"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:position")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(12, 3), Vector2(9, 4), Vector2(5, 4)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
 [sub_resource type="Animation" id="Animation_u1c27"]
 resource_name = "roll"
 length = 0.3
@@ -887,6 +985,58 @@ tracks/2/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_r7o62"]
+resource_name = "throw"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"throw"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/WeaponHand:rotation")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/WeaponHand:position")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(9, 4), Vector2(17, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_hqtel"]
 resource_name = "walk"
 length = 0.2
@@ -962,9 +1112,11 @@ _data = {
 &"hurt": SubResource("Animation_ojo5d"),
 &"idle": SubResource("Animation_i3pqv"),
 &"jump": SubResource("Animation_n7ghd"),
+&"ranged windup": SubResource("Animation_gpald"),
 &"roll": SubResource("Animation_u1c27"),
 &"run": SubResource("Animation_ke0a4"),
 &"run jump": SubResource("Animation_qk7w8"),
+&"throw": SubResource("Animation_r7o62"),
 &"walk": SubResource("Animation_hqtel")
 }
 
@@ -1082,9 +1234,12 @@ ai_max_range = 30.0
 script = ExtResource("14_qchew")
 time = 0.1
 type = "attack"
-ai_weight = 0.5
 ai_max_range = 80.0
 ai_cooldown = 5.0
+
+[node name="AttackState3" type="Node" parent="." unique_id=491255517]
+script = ExtResource("15_gpald")
+type = "attack"
 
 [node name="BackstepState" type="Node" parent="." unique_id=1766580755]
 script = ExtResource("16_cyk60")

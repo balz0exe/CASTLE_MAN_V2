@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://qgu74txr34br" path="res://characters/universal states/jump_state.gd" id="11_amu30"]
 [ext_resource type="Script" uid="uid://rx8ypey4nokd" path="res://characters/player/roll_state.gd" id="12_prqw0"]
 [ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="13_xhy0b"]
-[ext_resource type="Script" uid="uid://n4k7a238nxar" path="res://characters/jump_attack.gd" id="15_5vxeb"]
+[ext_resource type="Script" uid="uid://n4k7a238nxar" path="res://characters/universal states/jump_attack.gd" id="15_5vxeb"]
 [ext_resource type="Script" uid="uid://bkky236jxbwf3" path="res://characters/universal states/backstep_state.gd" id="16_4n00p"]
 [ext_resource type="Script" uid="uid://cg2lblnuq3df7" path="res://characters/universal states/sleep_state.gd" id="17_viyup"]
 [ext_resource type="Script" uid="uid://dwkra8gds58tw" path="res://characters/universal states/retreat_state.gd" id="17_xoyho"]
@@ -416,20 +416,6 @@ tracks/5/keys = {
 "method": &"deactivate"
 }]
 }
-tracks/6/type = "method"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath(".")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_on_toggle_shape"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_lcfw7"]
 resource_name = "attack 2"
@@ -657,20 +643,6 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath(".")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_on_toggle_shape"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_ojo5d"]
 resource_name = "hurt"
@@ -698,20 +670,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [0, 1, 2]
-}
-tracks/2/type = "method"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_on_toggle_shape"
-}]
 }
 
 [sub_resource type="Animation" id="Animation_i3pqv"]
@@ -778,20 +736,6 @@ tracks/4/keys = {
 "update": 0,
 "values": [0.0, -0.08901179]
 }
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath(".")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_on_toggle_shape"
-}]
-}
 
 [sub_resource type="Animation" id="Animation_n7ghd"]
 resource_name = "jump"
@@ -855,20 +799,6 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [-0.9285151620609832, -1.3229595]
-}
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath(".")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_on_toggle_shape"
-}]
 }
 
 [sub_resource type="Animation" id="Animation_u1c27"]
@@ -1050,7 +980,7 @@ tracks/2/path = NodePath(".")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.13333334),
+"times": PackedFloat32Array(0.1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -1122,20 +1052,6 @@ tracks/4/keys = {
 "update": 1,
 "values": [true]
 }
-tracks/5/type = "method"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath(".")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"_on_toggle_shape"
-}]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_sweqy"]
 _data = {
@@ -1162,7 +1078,6 @@ aggressivness = 0.4
 return_state = &"SleepState"
 patrol = false
 detection_range = 180
-coins = null
 monitor = true
 health = 20.0
 speed = 40.0
@@ -1288,6 +1203,7 @@ strength = 300
 type = "attack"
 ai_max_range = 60.0
 ai_cooldown = 1.0
+state_armor = true
 
 [node name="BackstepState" type="Node" parent="." unique_id=1766580755]
 script = ExtResource("16_4n00p")

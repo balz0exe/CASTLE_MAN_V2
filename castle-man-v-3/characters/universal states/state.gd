@@ -13,7 +13,14 @@ var data: Dictionary = {}
 @export var ai_max_range: float = 1000.0  # ...and no farther than this
 @export var ai_cooldown: float = 3     # seconds before this attack can be picked again
 @export var sfx: AudioStreamWAV
+@export var state_armor: bool = false
 var ai_ready_at: int = 0
+
+func enter_super():
+	if state_armor:
+		actor.state_armor = true
+func exit_super():
+	actor.state_armor = false
 
 func get_max_range() -> float:
 	return ai_max_range

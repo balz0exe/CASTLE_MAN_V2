@@ -18,7 +18,11 @@ func enter(_prev_state: String, v) -> void:
 	
 	weapon = actor.ranged_weapon
 	node = actor.ranged_weapon_node
-	actor.ranged_weapon_node.visible = true
+	
+	if node == null:
+		return
+	
+	node.visible = true
 	original_speedscale = actor.anim.speed_scale
 	
 	windup_done = false

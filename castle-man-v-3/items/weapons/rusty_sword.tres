@@ -7,7 +7,7 @@
 script = ExtResource("1_lanlh")
 name = "sword"
 sprite = ExtResource("2_88kyp")
-offset = Vector2(5, 0)
+offset = Vector2(3, 0)
 combo = Array[int]([1, 2])
 damage = 4.0
 knockback = 2.0

@@ -11,6 +11,9 @@ var hitbox_coll
 signal hit(target)
 
 func _ready() -> void:
+	if from.is_in_group("enemies"):
+		add_to_group("enemies")
+	
 	connect("hit", _on_hit)
 	contact_monitor = true
 	max_contacts_reported = 4
@@ -38,8 +41,10 @@ func _ready() -> void:
 	sprite.hframes = from_weapon.projectile_hframes
 	sprite.vframes = from_weapon.projectile_vframes
 	sprite.frame = from_weapon.projectile_frame
+	sprite.scale.x = from.direction
 	global_position = from.weapon_hand.global_position
 	gravity_scale = from_weapon.gravity_scale
+	
 	
 	hitbox.add_child(hitbox_coll)
 	add_child(coll)
@@ -55,7 +60,7 @@ func _ready() -> void:
 var fired := false
 
 func _on_body_touched(body: Node) -> void:
-	if body == from:
+	if body == from or body.owner == from:
 		return
 	hit.emit(body)
 

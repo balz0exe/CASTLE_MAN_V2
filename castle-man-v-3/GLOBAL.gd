@@ -75,7 +75,7 @@ var can_change_inv: = false
 
 func inv_physics_process(_delta: float) -> void:
 	
-	if player.c.inv_pressed:
+	if Global.get_player().c.inv_pressed:
 		if show_inv:
 			show_inv = false
 		else:
@@ -83,17 +83,17 @@ func inv_physics_process(_delta: float) -> void:
 		
 	if show_inv:
 		world_map.visible = true
-		player.c.move_dir = 0
+		Global.get_player().c.move_dir = 0
 		for i in inv_pages:
 			i.visible = true
-		player.c.override = true
+		Global.get_player().c.override = true
 		for i in inv_pages:
 			i.update_selection()
 	else:
 		world_map.visible = false
 		for i in inv_pages:
 			i.visible = false
-		player.c.override = false
+		Global.get_player().c.override = false
 
 	if show_inv:
 		if Input.is_action_just_pressed("ui_right"):
@@ -202,8 +202,10 @@ var interacted_objects: Array[String]
 # COINS SYSTEM
 # =========================================
 
-func drop_coins(coins: int, from):
-	for c in coins+randi_range(-1, 2):
+var coins: int = 0
+
+func drop_coins(coins_: int, from):
+	for c in coins_+randi_range(-1, 2):
 		var coin = load("uid://ceqv323sh64ra")
 		coin = coin.instantiate()
 		coin.velocity = Vector2(randf_range(-1, 1), randf_range(-0.3, -0.6))

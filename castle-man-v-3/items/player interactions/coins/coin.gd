@@ -24,6 +24,7 @@ func _on_body_entered(body):
 	
 	if body.is_in_group("player"):
 		Global.play_sfx(load("uid://cx6guvnla035p"), Global.sfx_volume - 24, self)
+		Global.coins += 1
 		queue_free()
 
 var animating := false

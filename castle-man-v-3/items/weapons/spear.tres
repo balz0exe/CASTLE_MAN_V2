@@ -8,8 +8,8 @@
 script = ExtResource("1_5jdq6")
 name = "spear"
 sprite = ExtResource("2_5jdq6")
-sprite_offset = Vector2(5, 0)
-reach = 10
+offset = Vector2(6, 0)
+reach = 8
 combo = Array[int]([2, 2, 2])
 damage = 5.0
 knockback = 4.0

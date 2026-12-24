@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://74p213wo33s4" path="res://characters/universal states/walk_state.gd" id="10_4s0ox"]
 [ext_resource type="Script" uid="uid://qgu74txr34br" path="res://characters/universal states/jump_state.gd" id="11_ejql1"]
 [ext_resource type="Script" uid="uid://cdkbwpd42vbxr" path="res://characters/universal states/fall_state.gd" id="12_eqm3e"]
-[ext_resource type="Script" uid="uid://deb333t72vd0q" path="res://characters/enemy_fire_state.gd" id="14_55iw3"]
+[ext_resource type="Script" uid="uid://deb333t72vd0q" path="res://characters/universal states/enemy_fire_state.gd" id="14_55iw3"]
 [ext_resource type="PackedScene" uid="uid://d2ypdg7s1iuwo" path="res://items/weapons/spores/spores.tscn" id="14_lssn5"]
 [ext_resource type="Script" uid="uid://bkky236jxbwf3" path="res://characters/universal states/backstep_state.gd" id="15_onq6e"]
 [ext_resource type="Script" uid="uid://dwkra8gds58tw" path="res://characters/universal states/retreat_state.gd" id="16_ul2qv"]
@@ -967,7 +967,6 @@ wait_time = 0.2
 repeat_penalty = 0.2
 knockback_factor = 10
 detection_range = 200
-coins = null
 health = 20.0
 speed = 40.0
 c = SubResource("Resource_5tgrl")

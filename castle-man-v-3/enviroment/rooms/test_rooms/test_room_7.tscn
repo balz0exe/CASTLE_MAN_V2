@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://dc47f1asllu6b" path="res://enviroment/rooms/transition_area.gd" id="5_x07w6"]
 [ext_resource type="PackedScene" uid="uid://bo3fxsfebjuhn" path="res://characters/advanced enemy/mushroom_brute.tscn" id="6_7n876"]
 [ext_resource type="PackedScene" uid="uid://bladopdvad12o" path="res://characters/advanced enemy/mushroom_jumper/mushroom_jumper.tscn" id="7_h8twr"]
+[ext_resource type="PackedScene" uid="uid://r8kjut38nrk1" path="res://items/player interactions/chest/chest.tscn" id="8_jpso1"]
+[ext_resource type="Resource" uid="uid://c4d47es3tqjuy" path="res://items/weapons/battle_axe.tres" id="9_x07w6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_km1ak"]
 size = Vector2(10, 64)
@@ -21,7 +23,7 @@ tile_map_data = PackedByteArray("AAAXAAgAAAAAAAAAAAAYAAgAAAAAAAAAAAAZAAgAAAAAAAA
 [node name="EnviromentalLayer" parent="." unique_id=264139442 instance=ExtResource("3_ywk3y")]
 
 [node name="Player" parent="." unique_id=1793719213 instance=ExtResource("4_jpso1")]
-position = Vector2(-24, 0)
+position = Vector2(1376, 224)
 
 [node name="TransitionArea" type="Area2D" parent="." unique_id=1620766193]
 position = Vector2(736, 216)
@@ -40,8 +42,10 @@ position = Vector2(1152, 256)
 
 [node name="MushroomJumper" parent="." unique_id=798811327 instance=ExtResource("7_h8twr")]
 position = Vector2(1248, 256)
-coins = 3
 
 [node name="MushroomJumper2" parent="." unique_id=1692416516 instance=ExtResource("7_h8twr")]
 position = Vector2(1048, 256)
-coins = 3
+
+[node name="Chest" parent="." unique_id=2053270395 instance=ExtResource("8_jpso1")]
+position = Vector2(1368, 256)
+contents = ExtResource("9_x07w6")

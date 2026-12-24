@@ -31,14 +31,12 @@ var states: Dictionary = {}
 var current_state: State
 var current_state_name: String
 var state_version := 0
+var state_armor: bool = false
 
 signal hit(from)
 signal take_damage(damage, knockback, from)
 
 func _ready() -> void:
-	
-	if !is_in_group("player"):
-		ranged_weapon_ammo = INF
 	
 	weapon_hand.get_child(0).visible = false
 	
@@ -143,6 +141,7 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 	var prev_state := current_state_name
 	
 	current_state.exit(state_version)
+	current_state.exit_super()
 	
 	if current_state_name == "UniqueState":
 		current_state.queue_free()
@@ -151,6 +150,7 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 	current_state_name = _new_state_name
 	state_version += 1
 	current_state.enter(prev_state, state_version)
+	current_state.enter_super()
 	state_changed.emit()
 	if monitor: print(name+" changed state to "+ _new_state_name, " version: ", state_version)
 
@@ -201,6 +201,9 @@ func equip_weapon(_weapon: Weapon):
 	w.position = new_weapon.offset
 	w.scale = new_weapon.scale
 	w.modulate = new_weapon.modulate
+
+	if weapon != null and ranged_weapon != null:
+		if ranged_weapon_node: ranged_weapon_node.visible = false
 	
 func unequip_weapon():
 	weapon = null

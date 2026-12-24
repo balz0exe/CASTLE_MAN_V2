@@ -8,6 +8,8 @@ var hurt_timer: float = 0.0
 var kb_timer := 0.0
 
 func can_enter(_prev_state: String) -> bool:
+	if actor.state_armor == true:
+		return false
 	if actor.dead and !actor.is_in_group("player"):
 		return false
 	else:

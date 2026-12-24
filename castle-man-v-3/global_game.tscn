@@ -7,12 +7,78 @@
 [ext_resource type="Resource" uid="uid://mhrnpfoxo72f" path="res://menus/inventory/ranged_inventory.tres" id="4_dj8xu"]
 [ext_resource type="Resource" uid="uid://3u7l3bi6xpjr" path="res://menus/inventory/weapons_inventory.tres" id="4_ukqxm"]
 [ext_resource type="Script" uid="uid://df1sva17g3xc2" path="res://health_ui.gd" id="7_5fmlh"]
+[ext_resource type="Texture2D" uid="uid://diw43b5bbt5sa" path="res://items/player interactions/coins/coin.png" id="7_ts1ip"]
+[ext_resource type="Script" uid="uid://sw0x0nngg5o7" path="res://coins_ui.gd" id="8_ec7al"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m1a6x"]
 shader = ExtResource("2_m1a6x")
 shader_parameter/pixel_size = 4.0
 shader_parameter/mix_strength = 1.0
 shader_parameter/noise_strength = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5cm2"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcv0u"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ou5cy"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t7ga"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi2qm"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3edya"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7typ5"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxiil"]
+atlas = ExtResource("7_ts1ip")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_auyut"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5cm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcv0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ou5cy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t7ga")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fi2qm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3edya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7typ5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxiil")
+}],
+"loop": 1,
+"name": &"spin",
+"speed": 5.0
+}]
 
 [node name="GlobalGame" type="Node2D" unique_id=1534997617]
 script = ExtResource("1_6mvh5")
@@ -78,6 +144,25 @@ Jump - space bar		Open/Interact - i
 Run - left shift				Inventory - tab
 Attack - i						Dodge - o
 Ranged Attack - p (hold then release)"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/CanvasLayer" unique_id=1034869911]
+position = Vector2(40, 104)
+sprite_frames = SubResource("SpriteFrames_auyut")
+animation = &"spin"
+autoplay = "spin"
+frame_progress = 0.9254996
+script = ExtResource("8_ec7al")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/CanvasLayer/AnimatedSprite2D" unique_id=1881782617]
+anchors_preset = -1
+anchor_bottom = 0.71875
+offset_left = 16.0
+offset_top = -23.0
+offset_right = 216.0
+offset_bottom = 1.0
+theme_override_font_sizes/normal_font_size = 32
+text = "0"
+metadata/_edit_use_anchors_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1868065985]
 offset_left = 16.0

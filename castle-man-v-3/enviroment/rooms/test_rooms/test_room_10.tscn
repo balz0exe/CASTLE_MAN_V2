@@ -53,7 +53,9 @@ contents = ExtResource("9_62278")
 
 [node name="Skeleton" parent="." unique_id=798811327 instance=ExtResource("10_62278")]
 position = Vector2(832, 248)
+ranged_weapon = ExtResource("9_62278")
 
 [node name="Skeleton2" parent="." unique_id=1718597683 instance=ExtResource("10_62278")]
 position = Vector2(696, 248)
 weapon = ExtResource("11_2isq7")
+ranged_weapon = ExtResource("9_62278")
