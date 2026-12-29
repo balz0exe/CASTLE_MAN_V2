@@ -2,7 +2,7 @@
 extends State
 
 var hurt_timer: float = 0.0
-@export var hurt_time: float = 0.1
+@export var hurt_time: float = 0.5
 @export var hurt_sfx: String = ""
 
 var kb_timer := 0.0
@@ -21,7 +21,8 @@ func enter(_prev_state: String, _v) -> void:
 	actor.anim.play("hurt")
 	hurt_timer = hurt_time
 	if data.has("kb"):
-		actor.velocity = data["kb"]
+		actor.velocity = data["kb"]*5
+		print("v: ",str(actor.velocity)," kb: ",str(data["kb"]))
 
 func update(delta: float) -> void:
 	if kb_timer <= 0:

@@ -11,17 +11,20 @@ var up_held: bool = false
 var down_held: bool = false
 var attack_held: bool = false
 var inv_pressed: bool = false
+var block_held: bool = false
+var override := false
 
 # Internal timers
 var _jump_buffer: float = 0.0
 var _roll_buffer: float = 0.0
 var _attack_buffer: float = 0.0
 var _throw_buffer: float = 0.0
+var _block_buffer: float = 0.0
 
 # Attack combo
 var combo_count: int = 0
 var combo_timer: float = 0.0
-var combo_window: float = 0.5
+var combo_window: float = 0.2
 
 @export var buffer_window: float = 0.15
 
@@ -30,6 +33,13 @@ var jump_pressed: bool:
 	get:
 		if _jump_buffer > 0.0:
 			_jump_buffer = 0.0
+			return true
+		return false
+
+var block_pressed: bool:
+	get:
+		if _block_buffer > 0.0:
+			_block_buffer = 0.0
 			return true
 		return false
 

@@ -24,7 +24,7 @@ func _ready() -> void:
 		collision_mask = 16
 
 func _physics_process(_delta: float) -> void:
-	if character == null or character.current_state_name == "HurtState":
+	if character == null:
 		return
 
 	for area in get_overlapping_areas():
@@ -37,11 +37,11 @@ func _physics_process(_delta: float) -> void:
 		if dir == 0.0:
 			dir = 1.0 if character.get_instance_id() > other.get_instance_id() else -1.0
 
-		var strength := 8.0
+		var strength := 0.5
 		match character.current_state_name:
-			"AttackState": strength = 4
-			"WalkState": strength = 2
-		character.velocity.x += dir * strength
+			"AttackState": strength = 0.3
+			"WalkState": strength = 0.1
+		character.move_and_collide(Vector2(dir * strength, 0))
 
 func _on_area_entered(area: Area2D) -> void:
 	var other = area.get_parent()

@@ -9,7 +9,7 @@ var id: String
 		flyer = value
 		notify_property_list_changed()
 
-@export var knockback_factor: int = 50
+@export var knockback_factor: float = 1.0
 @export var patrol_range: float = 100
 @export var patrol: bool = true
 @export var vertical_patrol: bool = false
@@ -46,7 +46,7 @@ func _ready() -> void:
 	super()
 	hit_box.damage = damage
 	hit_box.knockback = knockback
-	patrol_origin.x = global_position.x
+	patrol_origin = global_position
 	player = Global.get_player()
 	if flyer: has_gravity = false
 
@@ -70,11 +70,11 @@ func think(_delta):
 func on_take_damage(damage_, knockback_, from):
 	Global.flash_sprite(sprite)
 	var dir_x = sign(global_position.x - from.global_position.x)
-	var kb = Vector2(dir_x * knockback_ * knockback_factor, -knockback_factor*(knockback/2))
+	var kb = Vector2(dir_x * knockback_ * knockback_factor * 10, -knockback_factor* 10 *(knockback_/2))
 	health -= damage_
 	if health <= 0:
 		die()
-	if states.has("HurtState"):
+	if !current_state.state_armor:
 		change_state("HurtState", {
 			"kb": kb
 		})

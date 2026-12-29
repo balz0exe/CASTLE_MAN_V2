@@ -2,6 +2,13 @@
 extends State
 
 var climable: Node2D
+var grab_timer: = 0.0
+
+func can_enter(_prev_state: String) -> bool:
+	if grab_timer > 0:
+		return false
+	else:
+		return true
 
 func enter(_prev_state: String, _v) -> void:
 	actor.velocity.x = 0
@@ -75,12 +82,16 @@ func update(delta: float) -> void:
 	var rope_point := segments[i].global_position.lerp(segments[j].global_position, t)
 	var rope_angle := lerp_angle(segments[i].rotation, segments[j].rotation, t)
 
-	var off := Vector2(grab_offset.x * actor.direction, grab_offset.y)  # mirror x when facing left
+	# Character flips the pivot after update(), so predict that facing now
+	var facing: float = actor.direction
+	if c.move_dir != 0:
+		facing = signf(c.move_dir)
+
+	var off := Vector2(grab_offset.x * facing, grab_offset.y)  # mirror x when facing left
 	actor.global_position = rope_point + off.rotated(rope_angle)
-	actor.sprite.rotation = rope_angle * actor.direction
 
 	var s := segments[roundi(climb_pos)]
-	actor.sprite.rotation = lerp_angle(actor.sprite.rotation, s.rotation * actor.direction, 1)
+	actor.sprite.rotation = s.rotation * facing
 
 	# pump: whole rope, weighted toward the tip, stronger when pushing with the swing
 	if c.move_dir != 0:
@@ -100,6 +111,7 @@ func update(delta: float) -> void:
 	if Input.is_action_just_pressed("sprint"):
 		actor.change_state("IdleState")
 	if c.jump_pressed:
+		grab_timer = 0.1
 		actor.change_state("JumpState")
 		print("rope velocity: ",str(rope_velocity))
 		actor.velocity.x += rope_velocity.x *1.5

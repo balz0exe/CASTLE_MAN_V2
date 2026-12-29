@@ -8,6 +8,7 @@
 script = ExtResource("1_i6mmw")
 name = "bow"
 sprite = ExtResource("2_08i0u")
+damage = 6.0
 knockback = -4.0
 ranged = true
 projectile_type = "Sprite"

@@ -1,12 +1,14 @@
 extends StaticBody2D
 
-@onready var line = $Line2D
+@onready var line := $Line2D
 @onready var segments: Array[RigidBody2D]
 
-var linear_damp: float = 0.1
+var linear_damp: float = 0.5
 var angular_damp: float = 0
 
 func _ready() -> void:
+	line.default_color = Color.SADDLE_BROWN
+	
 	var x: float = 0
 	for n in get_children():
 		if n is RigidBody2D:

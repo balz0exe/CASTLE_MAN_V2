@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://duhd3288ny57k"]
+
+[ext_resource type="Script" uid="uid://b3edl4josg87y" path="res://items/weapons/attack scripts/run_and_pierce.gd" id="1_4kp6s"]
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_lxi7o"]
+[ext_resource type="Texture2D" uid="uid://cssw05n8fu8ab" path="res://sprites/halberd.png" id="3_jav0p"]
+
+[resource]
+script = ExtResource("1_lxi7o")
+name = "halberd"
+sprite = ExtResource("3_jav0p")
+offset = Vector2(5, 0)
+reach = 7
+combo = Array[int]([2, 2, 5, 4])
+damage = 7.0
+speed = 0.4
+scale = Vector2(0.8, 0.8)
+running_attack = ExtResource("1_4kp6s")
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"

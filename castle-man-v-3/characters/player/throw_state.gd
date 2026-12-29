@@ -15,6 +15,7 @@ var node: Variant
 var original_speedscale
 
 func enter(_prev_state: String, v) -> void:
+	fired = false
 	
 	weapon = actor.ranged_weapon
 	node = actor.ranged_weapon_node
@@ -37,13 +38,17 @@ func enter(_prev_state: String, v) -> void:
 		
 	Global.play_sfx_pitched(load("uid://idkviefbc8p2"), Global.sfx_volume, actor, 1.3)
 	windup_done = true
+	
+	v_ = v
+
+var v_
 
 func exit(_v) -> void:
 	actor.anim.speed_scale = original_speedscale
 
 func update(_delta: float) -> void:
 	actor.velocity.x = move_toward(actor.velocity.x, 0, actor.acceleration/2)
-	if actor.c.jump_pressed:
+	if actor.c.jump_pressed and actor.is_on_floor():
 		actor.velocity.y = -actor.jump_strength * 2
 	if actor.c.jump_released:
 		actor.velocity.y = 0
@@ -54,30 +59,37 @@ func update(_delta: float) -> void:
 		else:
 			fire()
 
+var fired: bool = false
+
 func fire():
-	actor.ranged_weapon_ammo -= 1
-	actor.anim.play("throw")
-	Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
-	if weapon.animate:
-		node.frame = 0
-	
-	await actor.anim.animation_finished
-	
-	var p: Variant
-	
-	if weapon.projectile != null:
-		p = load(weapon.projectile.resource_path)
-		p = p.instantiate()
-		p.global_position = actor.weapon_hand.global_position
-		p.from = actor
-	else:
-		p = BasicProjectile.new()
-		p.from = actor
-		p.from_weapon = weapon
+	if !fired:
+		fired = true
+		actor.anim.play("throw")
+		Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
+		if weapon.animate:
+			node.frame = 0
 		
-	
-	Global.get_room().add_child(p)
-	actor.change_state("IdleState")
+		await actor.anim.animation_finished
+		
+		if v_ != actor.state_version:
+			return
+		
+		var p: Variant
+		
+		if weapon.projectile != null:
+			p = load(weapon.projectile.resource_path)
+			p = p.instantiate()
+			p.global_position = actor.weapon_hand.global_position
+			p.from = actor
+		else:
+			p = BasicProjectile.new()
+			p.from = actor
+			p.from_weapon = weapon
+			
+		
+		Global.get_room().add_child(p)
+		actor.ranged_weapon_ammo -= 1
+		actor.change_state("IdleState")
 
 func animate(speed: float, v):
 	for frame in weapon.animation:

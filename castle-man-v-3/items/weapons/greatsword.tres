@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://dpajxo5cb34oe"]
+
+[ext_resource type="Script" uid="uid://dde5byvwfe6vd" path="res://items/weapons/attack scripts/jump_spin_slam.gd" id="1_fraea"]
+[ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_lx70f"]
+[ext_resource type="Texture2D" uid="uid://d3jkx45mq11f1" path="res://sprites/greatsword.png" id="2_evhab"]
+[ext_resource type="Script" uid="uid://b2ukys2v7bffi" path="res://items/weapons/attack scripts/run_up_slash.gd" id="2_fraea"]
+
+[resource]
+script = ExtResource("1_lx70f")
+name = "greatsword"
+sprite = ExtResource("2_evhab")
+offset = Vector2(5, 0)
+reach = 4
+combo = Array[int]([4, 5, 6])
+damage = 8.0
+speed = 0.3
+running_attack = ExtResource("2_fraea")
+jumping_attack = ExtResource("1_fraea")
+metadata/_custom_type_script = "uid://vq1cusq8ig5w"

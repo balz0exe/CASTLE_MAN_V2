@@ -83,7 +83,10 @@ var fall_factor: float = 0.0
 
 func _physics_process(delta: float) -> void:
 	
-	if !is_on_floor() and has_gravity:                # gravity
+	if not anim.current_animation.contains("attack") and not current_state_name == "ShieldDash":
+		hit_box.deactivate()
+	
+	if !is_on_floor() and has_gravity and current_state_name != "WallgrabState":                # gravity
 		velocity.y += Global.GRAVITY + fall_factor
 		fall_factor += 1
 	elif !has_gravity:
@@ -96,22 +99,30 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if c.move_dir > 0:           # face the right direction
-		pivot.scale.x = 1
-	elif c.move_dir < 0:
-		pivot.scale.x = -1
+	if current_state_name != "WallgrabState":
+		if c.move_dir > 0:           # face the right direction
+			pivot.scale.x = 1
+		elif c.move_dir < 0:
+			pivot.scale.x = -1
 	direction = int(pivot.scale.x)
 
 func _process(_delta: float) -> void:
 	pass
 
 func change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
-	call_deferred("_change_state", new_state_name, data)
+	call_deferred("_change_state", new_state_name, state_version, data)
 
-func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
+func _change_state(new_state_name: Variant, version: int, data: Dictionary = {}) -> void:
 	if states.keys().has("DieState"):
 		if current_state == states["DieState"]:
 			print(str(name)," cannot change state from DieState")
+			return
+	
+	if new_state_name is String or new_state_name is StringName:
+		if new_state_name != "HurtState" and new_state_name != "DieState" and state_version != version:
+			return
+	else:
+		if state_version != version:
 			return
 	
 	var new_state
@@ -127,7 +138,7 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 		return
 	
 	var _new_state_name
-	if !new_state.name == null:
+	if new_state.name != "":
 		_new_state_name = new_state.name
 	else:
 		_new_state_name = "UniqueState"
@@ -135,7 +146,8 @@ func _change_state(new_state_name: Variant, data: Dictionary = {}) -> void:
 	
 	new_state.data = data              # set before can_enter so it can inspect it
 	if not new_state.can_enter(current_state_name) or not current_state.can_exit(_new_state_name):
-		new_state.data = {}            # rejected, don't leave stale data behind
+		new_state.data = {}
+		if new_state_name is Script: new_state.queue_free()
 		return
 
 	var prev_state := current_state_name
@@ -219,8 +231,8 @@ func unequip_ranged():
 func on_hit(from):
 	var dir_x = sign(global_position.x - from.global_position.x)
 	var kb : float
-	if is_in_group("player") and is_on_floor():
-		kb = dir_x * 100
+	if is_in_group("player") and is_on_floor() and anim.current_animation != "attack up":
+		kb = dir_x * 200
 	else:
 		kb += dir_x * 10
 	velocity.x=kb
@@ -237,6 +249,11 @@ func flip():
 	
 func on_take_damage(damage, knockback, from):
 	print(from.name+" hit "+name+" for "+str(damage)+" damage with "+str(knockback)+" knockback!")
+
+func stun(from):
+	return
+	var dir_x = sign(global_position.x - from.global_position.x)
+	velocity.x = dir_x * 500
 
 func face_towards(target: Node2D) -> void:
 	if target.global_position.x > global_position.x:

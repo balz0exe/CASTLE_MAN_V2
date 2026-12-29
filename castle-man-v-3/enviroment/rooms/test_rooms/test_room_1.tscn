@@ -119,7 +119,7 @@ shape = SubResource("RectangleShape2D_vwpwn")
 position = Vector2(256, 224)
 contents = ExtResource("8_buose")
 
-[node name="Chest3" parent="." unique_id=2053270395 instance=ExtResource("7_a82xb")]
+[node name="Chest3" parent="." unique_id=968706712 instance=ExtResource("7_a82xb")]
 position = Vector2(520, 32)
 coin_chest = true
 coins = 50

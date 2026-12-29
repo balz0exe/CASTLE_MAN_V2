@@ -133,6 +133,7 @@ position = Vector2(1136, 512)
 [node name="CanvasLayer" type="CanvasLayer" parent="CanvasLayer" unique_id=1068883813]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/CanvasLayer" unique_id=1957054669]
+visible = false
 offset_left = 16.0
 offset_top = 680.0
 offset_right = 1464.0

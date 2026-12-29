@@ -24,7 +24,14 @@ func re_enter(v):
 	else:
 		c.combo_count = 1
 	c.combo_timer = c.combo_window
-	actor.anim.play("attack " + str(actor.weapon.combo.get(c.combo_count-1)))
+	
+	var attack: String
+	match actor.weapon.combo.get(c.combo_count-1):
+		1: attack = "1"
+		2: attack = "2"
+		3: attack = "3"
+	
+	actor.anim.play("attack " + attack)
 	await actor.anim.animation_finished
 	if v != actor.state_version:
 		return

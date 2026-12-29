@@ -14,7 +14,7 @@ func update(delta: float) -> void:
 	if (actor.velocity.x > 0 and c.move_dir == -1) or (actor.velocity.x < 0 and c.move_dir == 1):
 		actor.velocity.x = clamp(actor.velocity.x, -1*actor.speed, actor.speed/2)
 	
-	if !actor.has_gravity and ((actor.velocity.y < 0 and c.move_dir_y == -1) or (actor.velocity.y > 0 and c.move_dir_y == 1)):
+	if !actor.has_gravity and ((actor.velocity.y > 0 and c.move_dir_y == -1) or (actor.velocity.y < 0 and c.move_dir_y == 1)):
 		actor.velocity.y = clamp(actor.velocity.y, -1*actor.speed, actor.speed/2)
 	
 	if actor.is_in_group("player"):
@@ -31,6 +31,8 @@ func update(delta: float) -> void:
 		actor.change_state("ThrowState")
 	if c.attack_pressed:
 		actor.change_state("AttackState")
+	if c.block_pressed:
+		actor.change_state("BlockState")
 	if !actor.is_on_floor():
 		actor.change_state("FallState")
 

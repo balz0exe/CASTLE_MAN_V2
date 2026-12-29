@@ -9,13 +9,13 @@ var wound_up: bool = false
 func enter(_prev_state: String, v) -> void:
 	charged = false
 	wound_up = false
-	actor.face_towards(Global.get_player())
 	actor.anim.play("run")
 	actor.anim.stop()
 	await Global.wait_for_seconds(wind_up)
-	wound_up = true
 	if v != actor.state_version:
 		return
+	wound_up = true
+	actor.face_towards(Global.get_player())
 	actor.anim.play()
 	await Global.wait_for_seconds(time)
 	if v != actor.state_version:

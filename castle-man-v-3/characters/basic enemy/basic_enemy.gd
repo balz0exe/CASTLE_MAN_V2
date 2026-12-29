@@ -73,7 +73,11 @@ func _patrol(_delta: float) -> void:
 	wall_cast.force_raycast_update()
 	ledge_cast.force_raycast_update()
 	var offset = global_position - patrol_origin
-	var past_range = abs(offset) >= Vector2.ONE*patrol_range and sign(offset) == Vector2.ONE*patrol_dir
+	var past_range
+	if vertical_patrol:
+		past_range = abs(offset.y) >= patrol_range and sign(offset.y) == patrol_dir
+	else:
+		past_range = abs(offset.x) >= patrol_range and sign(offset.x) == patrol_dir
 	if wall_cast.is_colliding() or (!flyer and !ledge_cast.is_colliding()) or past_range:
 		if patrol_dir != direction and !flyer: return
 		patrol_dir *= -1

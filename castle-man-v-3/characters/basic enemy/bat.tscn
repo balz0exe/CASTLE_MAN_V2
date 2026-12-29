@@ -433,6 +433,7 @@ _data = {
 collision_layer = 8
 script = ExtResource("1_ekarn")
 flyer = true
+knockback_factor = 1
 vertical_patrol = true
 attack_cooldown = 0.1
 monitor = true

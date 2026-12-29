@@ -5,7 +5,6 @@ var colors = []
 
 func _ready() -> void:
 	super()
-	connect("done_emitting", _done_emitting)
 	var frames
 	
 	position = player.sprite.position
@@ -31,9 +30,3 @@ func _ready() -> void:
 	emission_shape = CPUParticles2D.EMISSION_SHAPE_POINTS
 	emission_points = PackedVector2Array(points)
 	emission_colors = PackedColorArray(colors)
-
-func _done_emitting():
-	if player.sprite.get_parent().is_in_group("player"):
-		return
-	print(str(player)," queued free")
-	player.sprite.owner.queue_free()

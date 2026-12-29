@@ -583,7 +583,7 @@ _data = {
 [node name="Mushroom" type="CharacterBody2D" unique_id=911430941 groups=["enemies"]]
 collision_layer = 8
 script = ExtResource("1_gctw6")
-coins = null
+knockback_factor = 1
 health = 20.0
 speed = 40.0
 c = SubResource("Resource_5ev2f")
@@ -679,7 +679,6 @@ script = ExtResource("10_chayg")
 
 [node name="HurtState" type="Node" parent="." unique_id=2098455584]
 script = ExtResource("11_db622")
-hurt_time = 0.5
 hurt_sfx = "uid://bfknvekrmdeq6"
 
 [node name="FallState" type="Node" parent="." unique_id=928962496]

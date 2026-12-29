@@ -16,4 +16,4 @@ func _ready() -> void:
 	print("limits | top ", str(limit_top), " | bottom ", str(limit_bottom), " | left ", str(limit_left), " | right ", str(limit_right))
 
 func _physics_process(delta: float) -> void:
-		global_position = global_position.lerp(Vector2((player.global_position.x + (player.direction * 60)), player.global_position.y), delta)
+		global_position = global_position.lerp(Vector2((player.global_position.x + (player.direction * 200)), player.global_position.y), delta/2)

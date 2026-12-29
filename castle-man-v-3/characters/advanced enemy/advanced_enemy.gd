@@ -32,6 +32,9 @@ var wait_timer: float = 0.0
 var was_busy: bool = false
 var was_attacking: bool = false
 
+var busy: bool
+var attacking: bool
+
 func think(delta: float) -> void:
 	if utility_cooldown_timer > 0:
 		utility_cooldown_timer -= delta
@@ -40,8 +43,8 @@ func think(delta: float) -> void:
 	dis_to_target_x = abs(player.global_position.x - global_position.x)
 	dis_to_target_y = abs(player.global_position.y - global_position.y)
 	
-	var busy: bool = current_state.type == "attack" or current_state.type == "utility"
-	var attacking: bool = current_state.type == "attack"
+	busy = current_state.type == "attack" or current_state.type == "utility"
+	attacking = current_state.type == "attack"
 	
 	if was_attacking and not attacking:
 		cooldown_timer = attack_cooldown
@@ -52,7 +55,7 @@ func think(delta: float) -> void:
 	if wait_timer > 0:
 		wait_timer -= delta
 	
-	if dis_to_target_x > detection_range or dis_to_target_y > 10:
+	if dis_to_target_x > detection_range or dis_to_target_y > 10 and !busy:
 		if patrol: _patrol(delta)
 		else: 
 			c.move_dir = 0
@@ -60,6 +63,7 @@ func think(delta: float) -> void:
 				change_state(return_state)
 	else:
 		var acted := false
+		chasing = true
 		if not busy:
 			# decide whenever ready; each state's own range band filters what qualifies
 			if cooldown_timer <= 0 and evaluate_aggressivness():
@@ -90,7 +94,7 @@ func think(delta: float) -> void:
 			else:
 				c.move_towards_x(player.global_position.x)
 	
-	if player == null:
+	if player == null and !busy:
 		if patrol: _patrol(delta)
 		else: c.move_dir = 0
 
@@ -153,6 +157,9 @@ var patrol_leg: float = 0.0
 var patrol_leg_start: float = 0.0
 
 func _patrol(delta: float) -> void:
+	if busy:
+		return
+
 	if chasing:
 		# wait until he has landed so the new home isn't a mid-air or knockback position
 		if not is_on_floor():

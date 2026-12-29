@@ -1,12 +1,23 @@
 extends State
 
-func enter(_prev_state: String, _v) -> void:
-	actor.anim.speed_scale = 1.4
-	actor.anim.play("attack 3")
+func enter(_prev_state: String, v) -> void:
+	actor.anim.speed_scale = 0.8
+	actor.anim.play("attack 6")
+	actor.anim.stop()
+	actor.velocity.x = move_toward(actor.velocity.x, 0, 20)
+	await Global.wait_for_seconds(0.1)
+	if v != actor.state_version:
+		return
+	actor.anim.play()
+	await Global.wait_for_seconds(0.1)
+	if v != actor.state_version:
+		return
 	actor.velocity.y = -300
 	actor.velocity.x = move_toward(actor.velocity.x, 0, 20)
 	await actor.anim.animation_finished
 	actor.change_state("IdleState")
+	if v != actor.state_version:
+		return
 
 func exit(_v) -> void:
 	actor.anim.speed_scale = actor.weapon.speed

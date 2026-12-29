@@ -78,22 +78,22 @@ func inv_physics_process(_delta: float) -> void:
 	if Global.get_player().c.inv_pressed:
 		if show_inv:
 			show_inv = false
+			Global.get_player().c.override = false
 		else:
 			show_inv = true
+			Global.get_player().c.override = true
 		
 	if show_inv:
 		world_map.visible = true
 		Global.get_player().c.move_dir = 0
 		for i in inv_pages:
 			i.visible = true
-		Global.get_player().c.override = true
 		for i in inv_pages:
 			i.update_selection()
 	else:
 		world_map.visible = false
 		for i in inv_pages:
 			i.visible = false
-		Global.get_player().c.override = false
 
 	if show_inv:
 		if Input.is_action_just_pressed("ui_right"):
@@ -135,7 +135,6 @@ var player_stats: Dictionary[StringName, Variant] = {
 	"velocity": null,
 	"health": null,
 	"weapon": null,
-	"state": null,
 	"direction": null,
 	"offset": null,
 	"ranged weapon": null,

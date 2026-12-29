@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://bkky236jxbwf3" path="res://characters/universal states/backstep_state.gd" id="15_onq6e"]
 [ext_resource type="Script" uid="uid://dwkra8gds58tw" path="res://characters/universal states/retreat_state.gd" id="16_ul2qv"]
 [ext_resource type="Script" uid="uid://dijtiaxnc0cc7" path="res://characters/universal states/enemy_die_state.gd" id="17_vlbs1"]
+[ext_resource type="Script" uid="uid://40150sp14lpf" path="res://characters/universal states/hurt_state.gd" id="18_lssn5"]
 
 [sub_resource type="Resource" id="Resource_5tgrl"]
 script = ExtResource("3_181he")
@@ -965,7 +966,7 @@ prefer_distance = true
 aggressivness = 0.6
 wait_time = 0.2
 repeat_penalty = 0.2
-knockback_factor = 10
+knockback_factor = 1
 detection_range = 200
 health = 20.0
 speed = 40.0
@@ -1068,6 +1069,7 @@ projectile_scene = ExtResource("14_lssn5")
 proj_offset = Vector2(10, -10)
 type = "attack"
 ai_max_range = 100.0
+state_armor = true
 
 [node name="BackstepState" type="Node" parent="." unique_id=1766580755]
 script = ExtResource("15_onq6e")
@@ -1087,4 +1089,9 @@ metadata/_custom_type_script = "uid://clctangfgrdag"
 
 [node name="DieState" type="Node" parent="." unique_id=1687177087]
 script = ExtResource("17_vlbs1")
+metadata/_custom_type_script = "uid://clctangfgrdag"
+
+[node name="HurtState" type="Node" parent="." unique_id=551809647]
+script = ExtResource("18_lssn5")
+hurt_sfx = "uid://bfknvekrmdeq6"
 metadata/_custom_type_script = "uid://clctangfgrdag"

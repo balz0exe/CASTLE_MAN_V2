@@ -1076,6 +1076,7 @@ script = ExtResource("1_o17wj")
 prefer_distance = true
 aggressivness = 0.4
 return_state = &"SleepState"
+knockback_factor = 1
 patrol = false
 detection_range = 180
 monitor = true

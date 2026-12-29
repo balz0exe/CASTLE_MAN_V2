@@ -8,7 +8,6 @@ var player_stats: Dictionary[StringName, Variant] = {
 	"velocity": null,
 	"health": null,
 	"weapon": null,
-	"state": null,
 	"direction": null,
 	"offset": null,
 	"ranged weapon": null,

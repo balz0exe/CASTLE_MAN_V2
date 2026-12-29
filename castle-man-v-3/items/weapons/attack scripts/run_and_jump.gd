@@ -1,6 +1,6 @@
 extends State
 
-var original_damage: int
+var original_damage: float
 
 func enter(_prev_state: String, _v) -> void:
 	original_damage = actor.hit_box.damage
@@ -18,7 +18,6 @@ func enter(_prev_state: String, _v) -> void:
 	if _v != actor.state_version:
 		return
 	actor.hit_box.damage = original_damage*1.5
-	Global.play_sfx(load("uid://dlsi80nwvimro"), Global.sfx_volume, actor)
 	actor.anim.play("attack 1")
 	
 func exit( _version : int) -> void:

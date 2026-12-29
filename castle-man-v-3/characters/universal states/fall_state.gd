@@ -13,6 +13,9 @@ func enter(_prev_state: String, _v) -> void:
 	actor.anim.play("fall")
 
 func update(_delta: float) -> void:
+	if actor.is_in_group("player"):
+		if actor.wallgrab_area.has_overlapping_bodies():
+			actor.change_state("WallgrabState")
 	if actor.is_in_group("player"): actor.velocity.x = move_toward(actor.velocity.x, c.move_dir * actor.speed, actor.acceleration)	
 	if actor.is_on_floor():
 		actor.change_state("IdleState")
@@ -22,6 +25,8 @@ func update(_delta: float) -> void:
 		actor.change_state("ThrowState")
 	if c.attack_pressed:
 		actor.change_state("AttackState")
+	if c.block_pressed:
+		actor.change_state("ShieldDash")
 
 func exit(v) -> void:
 	if not v <= 1 and actor.is_in_group("player"):
