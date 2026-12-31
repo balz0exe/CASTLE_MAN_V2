@@ -12,7 +12,6 @@ offset = Vector2(6, 0)
 reach = 8
 combo = Array[int]([2, 2, 2])
 damage = 5.0
-knockback = 3.0
 speed = 0.8
 projectile_hframes = 0
 projectile_vframes = 0

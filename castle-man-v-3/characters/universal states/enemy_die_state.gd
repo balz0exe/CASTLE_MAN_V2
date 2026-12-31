@@ -11,6 +11,8 @@ func enter(_prev_state: String, _v) -> void:
 	Global.dead_enemies.append(actor.id)
 	actor.dead = true
 	actor.soft_coll.get_child(0).disabled = true
+	while abs(actor.velocity.x) > 10:
+		await get_tree().process_frame
 	Global.fade_out_sprite(actor.sprite, 0.2)
 	if actor.anim.has_animation("die"): actor.anim.play("die")
 	part_fx = Global.spawn_particle_oneshot("uid://cy0xoi7weps6r", actor)

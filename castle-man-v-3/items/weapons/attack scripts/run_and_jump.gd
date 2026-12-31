@@ -4,7 +4,6 @@ var original_damage: float
 
 func enter(_prev_state: String, _v) -> void:
 	original_damage = actor.hit_box.damage
-	actor.velocity.x = actor.c.move_dir*50
 	actor.anim.play("attack 3")
 	await Global.wait_for_seconds(0.1)
 	if _v != actor.state_version:
@@ -24,6 +23,7 @@ func exit( _version : int) -> void:
 	actor.hit_box.damage = original_damage
 
 func update(_delta: float) -> void:
+	actor.velocity.x = actor.c.move_dir*50
 	if actor.is_on_floor() and ! actor.anim.is_playing():
 		actor.change_state("IdleState")
 		

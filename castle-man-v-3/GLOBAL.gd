@@ -273,6 +273,7 @@ func get_characters() -> Array[Character]:
 # Shakes camera for specified duration at given intensity for impact feedback.
 func camera_shake(duration: float, intensity: float) -> void:
 	if not is_instance_valid(camera):
+		push_error("camera not found")
 		return
 	var original_offset: Vector2 = camera.offset
 	var elapsed: float = 0.0

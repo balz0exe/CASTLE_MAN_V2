@@ -14,7 +14,7 @@ func enter(_prev_state: String, _v) -> void:
 
 func update(_delta: float) -> void:
 	if actor.is_in_group("player"):
-		if actor.wallgrab_area.has_overlapping_bodies():
+		if actor.wallgrab_area.has_overlapping_bodies() and c.move_dir != 0:
 			actor.change_state("WallgrabState")
 	if actor.is_in_group("player"): actor.velocity.x = move_toward(actor.velocity.x, c.move_dir * actor.speed, actor.acceleration)	
 	if actor.is_on_floor():
@@ -29,10 +29,15 @@ func update(_delta: float) -> void:
 		actor.change_state("ShieldDash")
 
 func exit(v) -> void:
+	if actor.is_in_group("player") and actor.is_on_floor():
+		Global.camera_shake(0.1, 0.5)
 	if not v <= 1 and actor.is_in_group("player"):
 		Global.play_sfx(load("uid://dxodflxngvnrs"), Global.sfx_volume, actor)
 
 func can_exit(_next_state: String) -> bool:
+	if actor.is_in_group("player"):
+		if actor.wallgrab_area.has_overlapping_bodies():
+			return true
 	if actor.is_on_floor() or (actor.is_in_group("player") and actor.coyote_timer > 0):
 		return true
 	else:

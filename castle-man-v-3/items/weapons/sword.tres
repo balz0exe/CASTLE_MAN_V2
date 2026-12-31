@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="Weapon" format=3 uid="uid://dc3161itgtr3n"]
 
+[ext_resource type="Script" uid="uid://yg6w41ivqfsx" path="res://items/weapons/attack scripts/jump_spinattack.gd" id="1_mvxbu"]
 [ext_resource type="Script" uid="uid://vq1cusq8ig5w" path="res://items/weapons/weapon.gd" id="1_oxryh"]
 [ext_resource type="Script" uid="uid://b2ukys2v7bffi" path="res://items/weapons/attack scripts/run_up_slash.gd" id="1_xj63r"]
 [ext_resource type="Texture2D" uid="uid://cyt4u7nnym5ay" path="res://sprites/sword.png" id="2_1xj07"]
@@ -9,9 +10,10 @@ script = ExtResource("1_oxryh")
 name = "sword"
 sprite = ExtResource("2_1xj07")
 offset = Vector2(5, 0)
-combo = Array[int]([1, 2, 6, 2])
+combo = Array[int]([1, 2, 3, 1])
 damage = 6.0
-knockback = 2.0
-speed = 0.8
+knockback = 20.0
+speed = 0.6
 running_attack = ExtResource("1_xj63r")
+jumping_attack = ExtResource("1_mvxbu")
 metadata/_custom_type_script = "uid://vq1cusq8ig5w"

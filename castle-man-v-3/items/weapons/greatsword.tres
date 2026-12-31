@@ -9,9 +9,9 @@
 script = ExtResource("1_lx70f")
 name = "greatsword"
 sprite = ExtResource("2_evhab")
-offset = Vector2(5, 0)
+offset = Vector2(3, 0)
 reach = 4
-combo = Array[int]([4, 5, 6])
+combo = Array[int]([4, 5, 3])
 damage = 8.0
 speed = 0.3
 running_attack = ExtResource("2_fraea")

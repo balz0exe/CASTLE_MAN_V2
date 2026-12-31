@@ -39,6 +39,8 @@ signal take_damage(damage, knockback, from)
 func _ready() -> void:
 	
 	weapon_hand.get_child(0).visible = false
+	if is_in_group("player"):
+		original_hitbox_2 = hit_box.coll_2.shape.height
 	
 	# Resources set in the editor are shared between instances of a scene,
 	# and controllers hold per-actor data (cooldowns, targets), so copy it.
@@ -66,8 +68,6 @@ func _ready() -> void:
 		equip_weapon(weapon)
 	if ranged_weapon != null:
 		equip_weapon(ranged_weapon)
-		#if is_in_group("player"):
-			#Global.add_item_to_inv(weapon, Global.weapon_inv)
 	
 	hit_box.from = self
 	
@@ -166,7 +166,8 @@ func _change_state(new_state_name: Variant, version: int, data: Dictionary = {})
 	state_changed.emit()
 	if monitor: print(name+" changed state to "+ _new_state_name, " version: ", state_version)
 
-@onready var original_hitbox_pos = hit_box.position
+@onready var original_hitbox_pos : Vector2 = hit_box.coll.position
+@onready var original_hitbox_2 : float
 
 var ranged_weapon_node : Variant
 var weapon_node : Variant
@@ -200,7 +201,8 @@ func equip_weapon(_weapon: Weapon):
 			hit_box.damage = new_weapon.damage
 			hit_box.knockback = new_weapon.knockback
 		
-		hit_box.position.x = original_hitbox_pos.x + new_weapon.reach
+		hit_box.coll.position.x = original_hitbox_pos.x + new_weapon.reach
+		if is_in_group("player"): hit_box.coll_2.shape.height = original_hitbox_2 + new_weapon.reach
 		weapon_hand.add_child(w)
 		weapon = new_weapon
 		
@@ -230,12 +232,15 @@ func unequip_ranged():
 	
 func on_hit(from):
 	var dir_x = sign(global_position.x - from.global_position.x)
-	var kb : float
+	var recoil: float
 	if is_in_group("player") and is_on_floor() and anim.current_animation != "attack up":
-		kb = dir_x * 200
+		recoil = dir_x * 200
 	else:
-		kb += dir_x * 10
-	velocity.x=kb
+		recoil = dir_x * 10
+	velocity.x = recoil
+	while current_state_name == "UniqueState" or current_state_name.contains("Attack"):
+		velocity.x = move_toward(velocity.x, 0, get_physics_process_delta_time()*200)
+		await get_tree().process_frame
 	
 func die():
 	if !dead:
@@ -249,11 +254,6 @@ func flip():
 	
 func on_take_damage(damage, knockback, from):
 	print(from.name+" hit "+name+" for "+str(damage)+" damage with "+str(knockback)+" knockback!")
-
-func stun(from):
-	return
-	var dir_x = sign(global_position.x - from.global_position.x)
-	velocity.x = dir_x * 500
 
 func face_towards(target: Node2D) -> void:
 	if target.global_position.x > global_position.x:

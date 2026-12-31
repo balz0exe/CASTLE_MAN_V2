@@ -35,8 +35,6 @@ func _on_area_entered(area):
 		source.emit_signal("hit", area.owner)
 
 func activate():
-	print_stack()
-	print(get_path(), " activate() called")
 	hits.clear()
 	coll.set_deferred("disabled", false)
 

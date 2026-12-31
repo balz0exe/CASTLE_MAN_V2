@@ -7,6 +7,7 @@ var coll
 var hitbox
 var sprite
 var hitbox_coll
+var direction
 
 signal hit(target)
 

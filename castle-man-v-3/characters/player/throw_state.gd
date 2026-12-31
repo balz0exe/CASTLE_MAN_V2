@@ -85,7 +85,8 @@ func fire():
 			p = BasicProjectile.new()
 			p.from = actor
 			p.from_weapon = weapon
-			
+			p.direction = actor.pivot.scale.x
+			print("projectile direction: ",str(p.direction))
 		
 		Global.get_room().add_child(p)
 		actor.ranged_weapon_ammo -= 1

@@ -2,7 +2,8 @@ extends State
 
 func enter(_prev_state: String, v) -> void:
 	actor.anim.speed_scale = 0.8
-	actor.anim.play("attack 6")
+	actor.hit_box.damage = actor.weapon.damage*1.5
+	actor.anim.play("attack 3")
 	actor.anim.stop()
 	actor.velocity.x = move_toward(actor.velocity.x, 0, 20)
 	await Global.wait_for_seconds(0.1)
@@ -21,3 +22,4 @@ func enter(_prev_state: String, v) -> void:
 
 func exit(_v) -> void:
 	actor.anim.speed_scale = actor.weapon.speed
+	actor.hit_box.damage = actor.weapon.damage

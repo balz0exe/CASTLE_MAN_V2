@@ -15,7 +15,7 @@ func enter(_prev_state: String, v: int) -> void:
 	original_kb = actor.hit_box.knockback
 	
 	actor.hit_box.damage = 5
-	actor.hit_box.knockback = 5
+	actor.hit_box.knockback = 2
 	
 	actor.hit_box.activate()
 	launched = false
@@ -48,7 +48,7 @@ func update(_delta: float) -> void:
 	actor.invincible = true
 	if launched:
 		var dir = sign(actor.chain_area.global_position.x - actor.global_position.x)
-		actor.velocity.x = dir*1000
+		actor.velocity.x = dir*1500
 	if actor.chain_area.has_overlapping_bodies() and !rebounding:
 		Global.play_sfx_pitched(load("uid://dxodflxngvnrs"), Global.sfx_volume, actor.chain_area, 2)
 		
@@ -73,6 +73,9 @@ func exit( _version : int) -> void:
 	actor.hit_box.damage = original_damage
 	actor.hit_box.knockback = original_kb
 	actor.invincible = false
+	actor.invincible_timer = 0
+	actor.give_iframes(0.1, false)
+	actor.hurt_box.set_deferred("monitorable", true)
 	actor.hit_box.deactivate()
 	actor.anim.speed_scale = original_speed
 	actor.chain_sprite.visible = false

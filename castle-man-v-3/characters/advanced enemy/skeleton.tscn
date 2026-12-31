@@ -323,10 +323,22 @@ tracks/4/keys = {
 "update": 0,
 "values": [-0.17627825]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pivot/WeaponHand:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_h076o"]
 resource_name = "attack 1"
-length = 0.15
+length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -547,7 +559,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [-1.7243853, -0.5235988, -2.4940755]
+"values": [-6.0196404, -0.5235988, -2.4940755]
 }
 tracks/5/type = "method"
 tracks/5/imported = false
@@ -565,6 +577,18 @@ tracks/5/keys = {
 "args": [],
 "method": &"deactivate"
 }]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Pivot/WeaponHand:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, -1), Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_qchew"]
@@ -1127,7 +1151,6 @@ script = ExtResource("1_5tgrl")
 aggressivness = 0.6
 wait_time = 0.2
 repeat_penalty = 0.2
-knockback_factor = 1
 detection_range = 200
 health = 20.0
 speed = 40.0

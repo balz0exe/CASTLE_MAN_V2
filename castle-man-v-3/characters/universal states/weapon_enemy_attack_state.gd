@@ -18,20 +18,14 @@ func enter(_prev_state: String, v) -> void:
 	
 func re_enter(v):
 	actor.velocity.x = move_toward(actor.velocity.x, 0, 50)
-	actor.anim.speed_scale = actor.weapon.speed/2
+	actor.anim.speed_scale = actor.weapon.speed
 	
 	if c.combo_count < actor.weapon.combo.size(): c.combo_count += 1
 	else:
 		c.combo_count = 1
 	c.combo_timer = c.combo_window
 	
-	var attack: String
-	match actor.weapon.combo.get(c.combo_count-1):
-		1: attack = "1"
-		2: attack = "2"
-		3: attack = "3"
-	
-	actor.anim.play("attack " + attack)
+	actor.anim.play("attack " + str(actor.weapon.combo.get(c.combo_count-1)))
 	await actor.anim.animation_finished
 	if v != actor.state_version:
 		return

@@ -583,7 +583,7 @@ _data = {
 [node name="Mushroom" type="CharacterBody2D" unique_id=911430941 groups=["enemies"]]
 collision_layer = 8
 script = ExtResource("1_gctw6")
-knockback_factor = 1
+damage = 5.0
 health = 20.0
 speed = 40.0
 c = SubResource("Resource_5ev2f")

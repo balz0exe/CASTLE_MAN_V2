@@ -20,11 +20,13 @@ var invincible_timer: float = 0.0
 @onready var shield_sprite: Sprite2D = $Pivot/ShieldSprite
 @onready var chain_sprite: AnimatedSprite2D = $Pivot/ChainSprite
 @onready var chain_area: Area2D = $Pivot/ChainArea
+@onready var camera: Camera2D = $Camera2D
 
 func _ready() -> void:
 	max_health = health
 	shield_sprite.visible = false
 	chain_sprite.visible = false
+	Global.camera = camera
 	enter_room()
 	super()
 
@@ -42,15 +44,16 @@ func on_take_damage(damage, knockback, from):
 	if invincible:
 		return
 	Global.spawn_particle_oneshot("uid://bynlowytipfhn", self)
-	var dir_x = sign(global_position.x - from.global_position.x)
-	var kb = Vector2(dir_x * knockback * 10, -10*(knockback/2)) if current_state_name != "DieState" else Vector2(0, -1)
+	var dir_x = sign(owner.global_position.x - from.global_position.x) if not from is BasicProjectile else sign(from.direction)
+	var kb = Vector2(dir_x * knockback * 10, -knockback * 5) if current_state_name != "DieState" else Vector2(0, -5)
 	health -= damage
+	print("Player Health: ",str(health))
 	if health <= 0:
 		die()
 	change_state("HurtState", {
 		"kb": kb
 	})
-	invincible = true
+	give_iframes(0.5)
 
 func _physics_process(delta: float) -> void:
 	$RichTextLabel.text = str(cooldown_timer)
@@ -62,7 +65,7 @@ func _physics_process(delta: float) -> void:
 		coyote_timer = coyote_time
 	else:
 		coyote_timer -= delta
-	if c.down_held and is_on_floor():
+	if c.roll_pressed and is_on_floor() and c.move_dir == 0:
 		global_position.y += 10
 	if current_state_name == "RollState":
 		invincible = true
@@ -71,6 +74,11 @@ func _physics_process(delta: float) -> void:
 		cooldown_timer -= delta
 	if invincible_timer > 0:
 		invincible_timer -= delta
+		if invincible_timer <= 0:
+			invincible_timer = 0
+			if current_state_name != "RollState" and current_state_name != "ShieldDash":
+				invincible = false
+				hurt_box.set_deferred("monitorable", true)
 	if roll_timer > 0:
 		roll_timer -= delta
 		if roll_timer <= 0:
@@ -83,18 +91,20 @@ func _physics_process(delta: float) -> void:
 
 var blinking: bool = false
 
-func give_iframes(time: float) -> void:
-	invincible_timer = time
+func on_hit(from):
+	give_iframes(0.05, false)
+	super(from)
+
+func give_iframes(time: float, blink: bool = true) -> void:
+	invincible_timer = max(invincible_timer, time)
 	hurt_box.set_deferred("monitorable", false)
-	#soft_coll.get_child(0).set_deferred("disabled", true)
 	invincible = true
+	if blink and not blinking:
+		_blink_iframes()
+
+func _blink_iframes() -> void:
+	blinking = true
 	while invincible_timer > 0:
-		if blinking:
-			return
-		blinking = true
 		await Global.fade_out_sprite(sprite, 0.1, 0.5)
 		await Global.fade_in_sprite(sprite, 0.1)
-		blinking = false
-	hurt_box.set_deferred("monitorable", true)
-	#soft_coll.get_child(0).set_deferred("disabled", false)
-	invincible = false
+	blinking = false

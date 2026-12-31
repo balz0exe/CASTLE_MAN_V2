@@ -16,7 +16,7 @@ var id: int
 @export var reach: int
 @export var combo: Array[int]
 @export var damage: float = 10
-@export var knockback: float = 5
+@export var knockback: float = 30
 @export var speed: float = 1.0
 
 @export_category("ranged")

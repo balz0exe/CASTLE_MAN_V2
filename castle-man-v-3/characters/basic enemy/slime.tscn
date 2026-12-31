@@ -479,7 +479,6 @@ _data = {
 collision_layer = 8
 script = ExtResource("1_icdfn")
 attack_range = 80
-knockback_factor = 1
 health = 5.0
 speed = 20.0
 jump_strength = 40.0

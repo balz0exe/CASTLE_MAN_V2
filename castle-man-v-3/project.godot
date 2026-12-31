@@ -517,6 +517,7 @@ block={
 2d_physics/layer_5="soft collisions"
 2d_physics/layer_6="player interaction"
 2d_physics/layer_7="wallgrabs"
+2d_physics/layer_8="oneway platforms"
 
 [physics]
 
@@ -528,4 +529,4 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.25875628, 3.7902967e-06, 0.18673986, 1)
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

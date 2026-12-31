@@ -15,19 +15,18 @@ func take_damage(damage: float, knockback: float, from: Node2D):
 	if owner.dead == true and !owner.is_in_group("player"):
 		return
 	
-	var dir_x = sign(from.global_position.x - owner.global_position.x)
+	var dir_x = sign(owner.global_position.x - from.global_position.x) if not from is BasicProjectile else sign(from.direction)
 	
 	if owner is Character and (owner.current_state_name == "BlockState" and owner.states["BlockState"].block) and dir_x == owner.direction:
 		if from is Character:
 			
 			owner.states["BlockState"].blocks += 1
 			
-			var kb = Vector2(dir_x * 30, -10)
+			var kb = Vector2(dir_x * 300, -100)
 			
 			from.change_state("IdleState")
 			
 			if owner.states["BlockState"].parry:
-				from.stun(owner)
 				owner.anim.play("parry")
 				from.health -= 5
 				kb *= 1.5
@@ -57,3 +56,4 @@ func take_damage(damage: float, knockback: float, from: Node2D):
 		Global.play_sfx(load(hurt_sfx), Global.sfx_volume, owner)
 	owner.emit_signal("take_damage", damage, knockback, from)
 	Global.hit_pause(0.05, 0.3)
+	if owner.is_in_group("player"): Global.camera_shake(0.05, 2)

@@ -15,7 +15,6 @@ func can_enter(_prev_state) -> bool:
 var original_hitbox_pos
 
 func enter(prev_state: String, v) -> void:
-	print(str(c.combo_count))
 	swung = false
 	original_hitbox_pos = actor.hit_box.position
 	original_speed = actor.anim.speed_scale

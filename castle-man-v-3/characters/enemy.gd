@@ -15,13 +15,14 @@ var id: String
 @export var vertical_patrol: bool = false
 @export var detection_range: int = 120
 @export var attack_cooldown: float = 1
-@export var knockback: float = 4
+@export var knockback: float = 50
 @export var damage: float = 10
 @export var coins: int = 3
 var cooldown_timer: float = 0.0
 
 @onready var wall_cast: RayCast2D = $Pivot/WallCast
 @onready var ledge_cast: RayCast2D = $Pivot/LedgeCast
+@onready var detection_cast: RayCast2D = RayCast2D.new()
 
 var player: Character
 
@@ -38,10 +39,16 @@ func _validate_property(property: Dictionary) -> void:
 			property.usage &= ~PROPERTY_USAGE_EDITOR
 
 func _ready() -> void:
+	add_child(detection_cast)
+	
 	if Engine.is_editor_hint():
 		return
 	
 	original_wallcast_pos = wall_cast.target_position
+	wall_cast.collision_mask = 1
+	ledge_cast.collision_mask = 1
+	
+	if !flyer: set_collision_mask_value(8, true)
 	
 	super()
 	hit_box.damage = damage
@@ -57,9 +64,11 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if flyer:
-		wall_cast.target_position.x = abs(original_wallcast_pos.x*c.move_dir)
-		wall_cast.target_position.y = original_wallcast_pos.x*c.move_dir_y
+		if vertical_patrol:
+			wall_cast.target_position = Vector2(0, abs(original_wallcast_pos.x) * c.move_dir_y)
 
+	detection_cast.target_position = detection_cast.to_local(Vector2(player.global_position.x, player.global_position.y -10))
+	
 	super(delta)
 	think(delta)
 	
@@ -69,8 +78,11 @@ func think(_delta):
 
 func on_take_damage(damage_, knockback_, from):
 	Global.flash_sprite(sprite)
-	var dir_x = sign(global_position.x - from.global_position.x)
-	var kb = Vector2(dir_x * knockback_ * knockback_factor * 10, -knockback_factor* 10 *(knockback_/2))
+	var dir_x = sign(owner.global_position.x - from.global_position.x) if not from is BasicProjectile else sign(from.direction)
+	var kb = Vector2(
+		dir_x * knockback_ * knockback_factor * 10,
+		0.0 if flyer else -knockback_ * knockback_factor * 5
+	)
 	health -= damage_
 	if health <= 0:
 		die()

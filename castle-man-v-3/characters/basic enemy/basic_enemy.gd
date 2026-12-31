@@ -27,9 +27,11 @@ func think(delta):
 		outside_detection = dis_to_target_x > detection_range or dis_to_target_y > detection_range
 		outside_attack_range = dis_to_target_x > attack_range or dis_to_target_y > attack_range
 	else:
-		outside_detection = dis_to_target_x > detection_range or dis_to_target_y > 10
+		outside_detection = dis_to_target_x > detection_range or dis_to_target_y > 300
 		outside_attack_range = dis_to_target_x > attack_range
-
+	
+	if detection_cast.is_colliding(): outside_detection = true
+	
 	if outside_detection:
 		if patrol:
 			_patrol(delta)
@@ -69,7 +71,11 @@ func _patrol(_delta: float) -> void:
 			return
 		chasing = false
 		patrol_origin = global_position
-	if flyer: c.move_dir_y = 0
+	if flyer:
+		if vertical_patrol:
+			c.move_dir = 0
+		else:
+			c.move_dir_y = 0
 	wall_cast.force_raycast_update()
 	ledge_cast.force_raycast_update()
 	var offset = global_position - patrol_origin
